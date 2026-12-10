@@ -12,16 +12,28 @@ export class Catalog {
   constructor(private db: Db, private origin: OriginAdapter) {}
 
   private build(r: Row): Product | undefined {
-    const origins = this.origin.originsOf(r.batch);
+    const x = this.toProduct(r);
     // Implements: SW-ORI-02 — products without fully verified origin are never offered.
-    if (!originCheck(origins).ok) return undefined;
+    return x.verified ? x.product : undefined;
+  }
+
+  private toProduct(r: Row): { product: Product; verified: boolean } {
+    const origins = this.origin.originsOf(r.batch);
+    const verified = originCheck(origins).ok;
     const verifiedAt = origins.map(o => o.verifiedAt ?? '').sort().at(-1) ?? '';
-    return {
+    const product: Product = {
       id: r.id, name: r.name, priceCents: r.price_cents,
       contains: JSON.parse(r.contains), mayContain: JSON.parse(r.may_contain),
       batch: r.batch, recalled: r.recalled === 1, // Implements: SW-REC-01, SW-REC-04 (read on every request, no cache)
       origin: { steps: [r.farm, r.fermentation, r.factory, `Batch ${r.batch}`, 'Your box'], verifiedAt },
     };
+    return { product, verified };
+  }
+
+  /** Any product, verified or not — for re-checking rules at order time. */
+  lookup(id: string): { product: Product; verified: boolean } | undefined {
+    const row = this.db.prepare(SQL + ' WHERE p.id = ?').get(id) as unknown as Row | undefined;
+    return row ? this.toProduct(row) : undefined;
   }
 
   // Implements: SW-SHOP-01, SW-ALG-01 — sellable products, optionally excluding allergens.
