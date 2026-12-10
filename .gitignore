@@ -2,3 +2,5 @@
 node_modules/
 xaltriq/vendor/
 .DS_Store
+results/
+dist/
