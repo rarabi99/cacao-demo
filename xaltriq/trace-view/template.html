@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CocoaTrace traceability explorer</title>
+<meta name="claude:search" content="Interactive traceability map for the CocoaTrace demo product: stakeholder needs, system requirements, software requirements and software components in four linked columns. Select any item to light its full chain up and down, read its text and acceptance criteria, filter by feature, search, and add a regulator change to see its impact. Works like a requirements trace matrix or V-model explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a traceability map shown to customers in a demo
+   IDEA a cocoa lot-tracing chart: each bar traced to its farm; here each requirement traced to its need
+   PICTURE four-column trace map with curved links; selecting an item lights its whole chain
+   COLOUR white ground, cocoa brown lead, leaf green for complete chains, pod gold for the new regulator change
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: title and figures across, map left, detail panel right; phone: title, figures, map (scrolls sideways), detail */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#22160f,#f1e7df);--mute:light-dark(#6e5d52,#b8a598);--line:light-dark(#e6ddd6,#3a2c23);--card:light-dark(#ffffff,#1f1712);--cocoa:light-dark(#5a3420,#d9a47e);--cocoa-bg:light-dark(#f6ece5,#2e2018);--leaf:light-dark(#2f7d4f,#6fcf97);--gold:light-dark(#b07a00,#f2c14e);--gold-bg:light-dark(#fff4d6,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:600 clamp(30px,4vw,44px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;max-width:20ch}
+.lede{margin:0;color:var(--mute);max-width:66ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(5,auto);gap:4px 22px}
+.fg b{display:block;font:600 30px/1 Outfit,system-ui,sans-serif;white-space:nowrap}
+.fg span{font-size:13px;color:var(--mute);white-space:nowrap}
+.fg.ok b{color:var(--leaf)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.chip,.btn{font:500 14px Inter,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cocoa);border-color:var(--cocoa);color:var(--bg)}
+.btn.gold{border-color:var(--gold);background:var(--gold-bg);color:var(--ink)}
+.btn.gold[aria-pressed=true]{background:var(--gold);color:#1a1205}
+.chip:focus-visible,.btn:focus-visible,.n:focus-visible,input:focus-visible,.ref:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=search]{font:16px Inter,system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:220px}
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:0}
+@media(min-width:1100px){.work{grid-template-columns:minmax(0,1fr) 380px}.panel{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.map{position:relative;min-width:880px;padding:16px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px;position:relative;z-index:1}
+.ch{font:600 15px Outfit,system-ui,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.ch span{color:var(--mute);font:500 13px Inter,system-ui,sans-serif}
+.col{display:flex;flex-direction:column;gap:6px}
+.n{display:block;width:100%;text-align:left;min-height:44px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:13px/1.3 Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .15s}
+.n b{display:block;font-size:12px;font-weight:600;color:var(--cocoa);white-space:nowrap}
+.n i{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.n.dim{opacity:.28}
+.n.on{background:var(--cocoa-bg);border-color:var(--cocoa)}
+.n.sel{background:var(--cocoa);border-color:var(--cocoa);color:var(--bg)}
+.n.sel b{color:var(--bg)}
+.n.hit{box-shadow:0 0 0 2px var(--gold)}
+.n.live{border-style:dashed;border-color:var(--gold);background:var(--gold-bg)}
+.n.live.sel{background:var(--gold);color:#1a1205}.n.live.sel b{color:#1a1205}
+svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+svg.links path{fill:none;stroke:var(--line);stroke-width:1.2}
+svg.links path.on{stroke:var(--cocoa);stroke-width:2.2}
+svg.links path.live{stroke:var(--gold);stroke-dasharray:5 4;stroke-width:2.2}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.panel .lv{margin:0;font-size:13px;color:var(--mute)}
+.panel h2{font:600 28px/1.1 Outfit,system-ui,sans-serif;margin:4px 0 6px}
+.panel .sum{margin:0 0 12px;font-weight:500}
+.panel h3{font:600 15px Outfit,system-ui,sans-serif;margin:16px 0 6px}
+.panel p,.panel li{font-size:15px}
+.panel ul{margin:4px 0;padding-left:20px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{font:600 12px Inter,system-ui,sans-serif;padding:6px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--cocoa-bg);color:var(--cocoa);cursor:pointer}
+.impact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.impact div{background:var(--cocoa-bg);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.impact b{display:block;font:600 22px Outfit,system-ui,sans-serif;color:var(--ink)}
+.where{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold);margin-left:6px;vertical-align:middle}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,auto)}input[type=search]{width:100%}}
+@media(prefers-reduced-motion:reduce){.n{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Every requirement traced from need to component</h1>
+      <p class="lede">CocoaTrace, the demo product for EIS. Select any item to light its chain up to the stakeholder need it serves and down to the software that implements it.</p>
+    </div>
+    <div class="figs" id="figs" aria-live="polite"></div>
+  </div>
+  <div class="bar" role="toolbar" aria-label="Filters">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input type="search" id="q" placeholder="Search IDs or text, e.g. recall" aria-label="Search requirements">
+    <button class="btn gold" id="live" aria-pressed="false">Add the regulator change</button>
+    <button class="btn" id="clear">Clear selection</button>
+  </div>
+</header>
+<main class="band work">
+  <div>
+    <div class="scroll"><div class="map" id="map"><svg class="links" id="links" aria-hidden="true"></svg><div class="cols" id="cols"></div></div></div>
+    <p class="note">Links run from each item to the items derived from it. Code and tests join the chain in the next phases: each test name will start with the ID it verifies.</p>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+<script>
+{
+const D = /*DATA*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEV = { STK: 'Stakeholder needs', SYS: 'System requirements', SW: 'Software requirements', SWA: 'Software components' };
+const ONE = { STK: 'Stakeholder need', SYS: 'System requirement', SW: 'Software requirement', SWA: 'Software component' };
+const FEAT = Object.fromEntries(D.features.map(f => [f.key, f]));
+const S = { live: false, sel: null, feat: 'all', q: '' };
+let N = new Map(), ORDER = [];
+
+function build() {
+  N = new Map();
+  const reqs = D.reqs.filter(r => S.live || !r.live);
+  for (const r of reqs) N.set(r.id, { ...r, level: r.id.split('-')[0], kids: [] });
+  for (const c of D.comps) {
+    const parents = c.parents.filter(p => N.has(p));
+    if (parents.length) N.set(c.id, { id: c.id, level: 'SWA', summary: c.desc, description: c.desc, parents, kids: [], live: parents.every(p => N.get(p).live) });
+  }
+  for (const n of N.values()) for (const p of n.parents) N.get(p)?.kids.push(n.id);
+  const by = l => [...N.values()].filter(n => n.level === l);
+  const stk = by('STK').sort((a, b) => a.id.localeCompare(b.id));
+  const sys = by('SYS');
+  const idx = list => Object.fromEntries(list.map((n, i) => [n.id, i]));
+  const sysI = idx(sys);
+  const sw = by('SW').sort((a, b) => Math.min(...a.parents.map(p => sysI[p])) - Math.min(...b.parents.map(p => sysI[p])) || a.id.localeCompare(b.id));
+  const swI = idx(sw);
+  const comp = by('SWA').sort((a, b) => Math.min(...a.parents.map(p => swI[p])) - Math.min(...b.parents.map(p => swI[p])));
+  ORDER = [['STK', stk], ['SYS', sys], ['SW', sw], ['SWA', comp]];
+}
+function walk(id, key, acc = new Set()) { for (const x of N.get(id)?.[key] || []) if (!acc.has(x)) { acc.add(x); walk(x, key, acc); } return acc; }
+function chain(id) { return new Set([id, ...walk(id, 'parents'), ...walk(id, 'kids')]); }
+function lit() {
+  if (S.sel && N.has(S.sel)) return chain(S.sel);
+  if (S.feat !== 'all') { const s = new Set(); for (const n of N.values()) if (n.feature === S.feat) chain(n.id).forEach(x => s.add(x)); return s; }
+  return null;
+}
+function hits() {
+  const q = S.q.trim().toLowerCase(); if (!q) return new Set();
+  return new Set([...N.values()].filter(n => (n.id + ' ' + n.summary + ' ' + n.description).toLowerCase().includes(q)).map(n => n.id));
+}
+const short = n => n.level === 'SWA' ? n.summary.replace(/\.$/, '') : n.summary.replace(n.id + ' ', '');
+
+function render() {
+  const L = lit(), H = hits();
+  document.getElementById('cols').innerHTML = ORDER.map(([l, list]) =>
+    `<div><h2 class="ch">${LEV[l]} <span>${list.length}</span></h2><div class="col">${list.map(n => {
+      const c = ['n', n.live ? 'live' : '', S.sel === n.id ? 'sel' : L ? (L.has(n.id) ? 'on' : 'dim') : '', H.has(n.id) ? 'hit' : ''].join(' ');
+      return `<button class="${c}" data-id="${esc(n.id)}" aria-pressed="${S.sel === n.id}"><b>${esc(n.id)}</b><i>${esc(short(n))}</i></button>`;
+    }).join('')}</div></div>`).join('');
+  document.querySelectorAll('#chips .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === S.feat)));
+  document.getElementById('live').setAttribute('aria-pressed', String(S.live));
+  document.getElementById('live').textContent = S.live ? 'Remove the regulator change' : 'Add the regulator change';
+  figs(); panel(); draw();
+}
+function figs() {
+  const c = l => [...N.values()].filter(n => n.level === l).length;
+  const stk = [...N.values()].filter(n => n.level === 'STK');
+  const full = stk.filter(n => [...walk(n.id, 'kids')].some(k => k.startsWith('SW-'))).length;
+  const items = [[c('STK'), 'needs'], [c('SYS'), 'system'], [c('SW'), 'software'], [c('SWA'), 'components'], [`${full}/${stk.length}`, 'full chains']];
+  document.getElementById('figs').innerHTML = items.map((x, i) => `<div class="fg${i === 4 && full === stk.length ? ' ok' : ''}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+}
+function draw() {
+  const map = document.getElementById('map'), svg = document.getElementById('links');
+  const B = map.getBoundingClientRect(), L = lit(), pos = {};
+  map.querySelectorAll('.n').forEach(el => { const r = el.getBoundingClientRect(); pos[el.dataset.id] = { l: r.left - B.left, r: r.right - B.left, y: r.top - B.top + r.height / 2 }; });
+  let out = '';
+  for (const n of N.values()) for (const p of n.parents) {
+    const a = pos[p], b = pos[n.id]; if (!a || !b) continue;
+    const on = L && L.has(p) && L.has(n.id), mx = (a.r + b.l) / 2;
+    out += `<path class="${n.live ? 'live' : on ? 'on' : ''}" d="M${a.r},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.l},${b.y}"/>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${map.clientWidth} ${map.clientHeight}`);
+  svg.innerHTML = out;
+}
+function refs(ids) { return ids.length ? `<div class="refs">${ids.map(i => `<button class="ref" data-id="${esc(i)}">${esc(i)}</button>`).join('')}</div>` : '<p class="note">None</p>'; }
+function body(n) {
+  const lines = String(n.description).split('\n').filter(l => !l.startsWith('Derived from:'));
+  let html = '', list = false;
+  for (const l of lines) {
+    if (l.startsWith('- ')) { if (!list) { html += '<ul>'; list = true; } html += `<li>${esc(l.slice(2))}</li>`; continue; }
+    if (list) { html += '</ul>'; list = false; }
+    if (l.trim() === 'Acceptance criteria:') html += '<h3>Acceptance criteria</h3>';
+    else if (l.trim()) html += `<p>${esc(l)}</p>`;
+  }
+  return html + (list ? '</ul>' : '');
+}
+function panel() {
+  const el = document.getElementById('panel'), n = N.get(S.sel);
+  if (!n) {
+    el.innerHTML = `<p class="lv">Nothing selected</p><h2>Pick any item</h2><p>Its chain lights up across the map: up to the stakeholder need it serves, down to the software requirements and components that deliver it.</p><p class="note">Try <button class="ref" data-id="SYS-REC-01">SYS-REC-01</button> or add the regulator change to see the impact of a new requirement.</p>`;
+    return;
+  }
+  const up = walk(n.id, 'parents'), down = [...walk(n.id, 'kids')];
+  const f = FEAT[n.feature];
+  const cnt = l => down.filter(x => x.startsWith(l + '-')).length;
+  const where = n.level === 'SWA' ? 'Described in feature 8 · Software architecture.' : `In Xaltriq: feature ${f.n} · ${esc(f.title)} → requirement ${esc(n.id)}. Type ${esc(n.type)}, status Draft.`;
+  el.innerHTML = `<p class="lv">${ONE[n.level]}${f ? ' · ' + esc(f.title) : ''}${n.live ? '<span class="badge">New: regulator change</span>' : ''}</p>
+    <h2>${esc(n.id)}</h2><p class="sum">${esc(short(n))}</p>${n.level === 'SWA' ? '' : body(n)}
+    <h3>Traces up to</h3>${refs(n.parents)}
+    <h3>Traces down to</h3>${refs(n.kids)}
+    <h3>If this changes</h3><div class="impact"><div><b>${cnt('SYS')}</b>system reqs</div><div><b>${cnt('SW')}</b>software reqs</div><div><b>${cnt('SWA')}</b>components</div></div>
+    <p class="note">${up.size ? `It serves ${[...up].filter(x => x.startsWith('STK')).map(esc).join(', ') || 'no stakeholder need'}.` : 'It is a stakeholder need, the top of the chain.'} Tests will be named after ${esc(n.id)} in phase 3.</p>
+    <p class="where">${where}</p>`;
+}
+function select(id) {
+  S.sel = id && N.has(id) ? id : null;
+  if (S.sel) history.replaceState(null, '', '#' + S.sel); else history.replaceState(null, '', location.pathname + location.search);
+  render();
+}
+document.getElementById('chips').innerHTML = [{ key: 'all', title: 'All features' }, ...D.features].map(f => `<button class="chip" data-f="${esc(f.key)}">${esc(f.n ? f.n + ' ' + f.title : f.title)}</button>`).join('');
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.feat = b.dataset.f; S.sel = null; select(null); });
+document.addEventListener('click', e => { const b = e.target.closest('.n,.ref'); if (b) select(S.sel === b.dataset.id && b.classList.contains('n') ? null : b.dataset.id); });
+document.getElementById('q').addEventListener('input', e => { S.q = e.target.value; render(); });
+document.getElementById('live').addEventListener('click', () => { S.live = !S.live; build(); select(S.live ? 'SYS-ORI-04' : null); });
+document.getElementById('clear').addEventListener('click', () => { S.feat = 'all'; S.q = ''; document.getElementById('q').value = ''; select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') select(null); });
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== S.sel) { if (!N.has(id) && D.reqs.some(r => r.id === id && r.live)) { S.live = true; build(); } select(id); } });
+const ro = new ResizeObserver(() => draw()); ro.observe(document.getElementById('map'));
+build();
+const start = location.hash.slice(1);
+if (D.reqs.some(r => r.id === start && r.live)) { S.live = true; build(); }
+select(N.has(start) ? start : 'SYS-REC-01');
+document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>
