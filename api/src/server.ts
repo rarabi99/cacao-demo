@@ -6,8 +6,9 @@ import { Catalog } from './services/catalog.js';
 import { registerCatalog } from './routes/catalog.js';
 import { Orders, ApiError } from './services/orders.js';
 import { registerOrders } from './routes/orders.js';
+import { registerPresenter } from './routes/presenter.js';
 
-export interface AppOptions { webDist?: string; weather?: WeatherAdapter; origin?: OriginAdapter }
+export interface AppOptions { webDist?: string; passcode?: string; weather?: WeatherAdapter; origin?: OriginAdapter }
 export interface Deps { db: Db; weather: WeatherAdapter; origin: OriginAdapter; catalog: Catalog; orders: Orders }
 
 export function createApp(db: Db, opts: AppOptions = {}): Express {
@@ -20,6 +21,7 @@ export function createApp(db: Db, opts: AppOptions = {}): Express {
   app.get('/api/health', (_req, res) => { res.json({ ok: true }); });
   registerCatalog(app, deps);
   registerOrders(app, deps);
+  registerPresenter(app, deps, opts.passcode ?? 'cocoa-demo');
   app.use('/api', (_req: Request, res: Response) => { res.status(404).json({ reason: 'NOT_FOUND' }); });
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof ApiError) { res.status(err.status).json(err.detail === undefined ? { reason: err.reason } : { reason: err.reason, detail: err.detail }); return; }
