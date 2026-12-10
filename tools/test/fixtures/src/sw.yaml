@@ -1,0 +1,6 @@
+- id: SW-ORI-01
+  feature: ori
+  summary: SW-ORI-01 Thing
+  description: "Derived from: SYS-ORI-01\nText."
+  type: Functional
+  derivedFrom: [SYS-ORI-01]

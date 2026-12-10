@@ -1,0 +1,12 @@
+- id: SYS-ORI-04
+  feature: ori
+  summary: SYS-ORI-04 Share
+  description: "Derived from: STK-01\nText."
+  type: Functional
+  derivedFrom: [STK-01]
+- id: SW-ORI-05
+  feature: ori
+  summary: SW-ORI-05 Share bar
+  description: "Derived from: SYS-ORI-04\nText."
+  type: Functional
+  derivedFrom: [SYS-ORI-04]

@@ -1,0 +1,5 @@
+- id: STK-01
+  feature: vision
+  summary: STK-01 Need
+  description: A need.
+  type: Functional
