@@ -27,6 +27,8 @@ export class Catalog {
       batch: r.batch, recalled: r.recalled === 1, // Implements: SW-REC-01, SW-REC-04 (read on every request, no cache)
       origin: { steps: [r.farm, r.fermentation, r.factory, `Batch ${r.batch}`, 'Your box'], verifiedAt },
     };
+    // Implements: SW-ORI-05 — origin share by country for blended bars.
+    if (origins.length > 1) product.originShare = origins.map(o => ({ country: o.country, percent: o.sharePercent }));
     return { product, verified };
   }
 

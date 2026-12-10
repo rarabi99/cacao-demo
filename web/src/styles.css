@@ -123,3 +123,9 @@ select { padding: 0 .8rem; border-radius: 10px; border: 2px solid var(--line); b
 .slider input { width: 100%; min-height: 44px; accent-color: var(--cocoa); }
 .temp { font-weight: 700; text-align: right; } .temp.warm { color: var(--heat); } .temp.hot { color: var(--recall); }
 @media (prefers-reduced-motion: reduce) { .switch-track, .switch-dot, .card { transition: none; } }
+
+/* Origin share (SW-ORI-05) */
+.share { margin: .2rem 0 .8rem; }
+.share-bar { display: flex; height: 40px; border-radius: 10px; overflow: hidden; font-weight: 700; font-size: .9rem; color: #fff; }
+.share-bar .seg { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.seg.s0 { background: #6b3f26; } .seg.s1 { background: #a8693d; } .seg.s2 { background: #d29b62; }

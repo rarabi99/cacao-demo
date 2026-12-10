@@ -51,3 +51,27 @@ it('[SW-SHOP-03] add to cart sends the product to the session cart', async () =>
   expect(api.addToCart).toHaveBeenCalledWith('s1', 'gh', 1);
   expect(await screen.findByText(/Added to cart/)).toBeInTheDocument();
 });
+
+import { bl } from './fixtures';
+
+it('[SW-ORI-05] blend shows the origin share bar only when the regulator rule is on', async () => {
+  vi.mocked(api.settings).mockResolvedValue({ regulatorRule: true });
+  show(bl);
+  const bar = await screen.findByRole('img', { name: 'Cocoa origin share: Ghana 60%, Ecuador 40%' });
+  expect(within(bar).getByText('Ghana 60%')).toBeInTheDocument();
+});
+
+it('[SW-ORI-05] with the regulator rule off the share bar is absent', async () => {
+  show(bl);
+  await screen.findByRole('region', { name: 'Allergens' });
+  await new Promise(r => setTimeout(r, 20));
+  expect(screen.queryByRole('img', { name: /origin share/ })).toBeNull();
+});
+
+it('[SW-ORI-05] single-origin bars never show the share bar', async () => {
+  vi.mocked(api.settings).mockResolvedValue({ regulatorRule: true });
+  show(gh);
+  await screen.findByRole('region', { name: 'Allergens' });
+  await new Promise(r => setTimeout(r, 20));
+  expect(screen.queryByRole('img', { name: /origin share/ })).toBeNull();
+});

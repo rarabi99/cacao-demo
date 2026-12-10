@@ -9,9 +9,11 @@ export function ProductPage({ id, session, onCartChange }: { id: string; session
   const [p, setP] = useState<Product | null>(null);
   const [missing, setMissing] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [regulator, setRegulator] = useState(false);
 
   usePoll(() => {
     api.product(id).then(setP, e => { if (e instanceof ApiError && e.status === 404) setMissing(true); });
+    api.settings().then(s => setRegulator(s.regulatorRule), () => {});
   }, [id]);
 
   if (missing) return <section className="product"><p className="notice">This bar is not available.</p><a className="btn secondary" href="#/">Back to the shop</a></section>;
@@ -57,6 +59,15 @@ export function ProductPage({ id, session, onCartChange }: { id: string; session
         <ol className="journey" aria-label="Origin journey">
           {p.origin.steps.map((s, i) => <li key={i}>{s}</li>)}
         </ol>
+        {/* Implements: SW-ORI-05 — origin share bar, shown only while the regulator rule is on. */}
+        {regulator && p.originShare && p.originShare.length > 1 && (
+          <div className="share">
+            <div className="share-bar" role="img" aria-label={`Cocoa origin share: ${p.originShare.map(s => `${s.country} ${s.percent}%`).join(', ')}`}>
+              {p.originShare.map((s, i) => <span key={s.country} className={`seg s${i % 3}`} style={{ flexBasis: `${s.percent}%` }}>{s.country} {s.percent}%</span>)}
+            </div>
+            <Req k="origin-share" />
+          </div>
+        )}
         {/* Implements: SW-ORI-04 */}
         <p className="verified">Deforestation-free, verified {verifiedDate(p.origin.verifiedAt)}</p>
         <Req k="verified-date" />

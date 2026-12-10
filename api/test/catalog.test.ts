@@ -45,3 +45,14 @@ describe('catalog API', () => {
     expect((await request(app).get('/api/products/nope')).status).toBe(404);
   });
 });
+
+describe('regulator change', () => {
+  it('[SW-ORI-05] blends return originShare summing to 100; single-origin bars do not', async () => {
+    const { app } = makeApp();
+    const bl = (await request(app).get('/api/products/bl')).body as Product;
+    expect(bl.originShare).toEqual([{ country: 'Ghana', percent: 60 }, { country: 'Ecuador', percent: 40 }]);
+    expect(bl.originShare!.reduce((s, x) => s + x.percent, 0)).toBe(100);
+    const gh = (await request(app).get('/api/products/gh')).body as Product;
+    expect(gh.originShare).toBeUndefined();
+  });
+});
