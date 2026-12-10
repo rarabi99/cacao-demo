@@ -1,5 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import { createApp } from './server.js';
-import { openDb } from './db/db.js';
+import { openDb, resetDb } from './db/db.js';
 
 const port = Number(process.env.PORT || 3000);
-createApp(openDb()).listen(port, () => console.log(`CocoaTrace on http://localhost:${port}`));
+const db = openDb();
+resetDb(db);
+const webDist = fileURLToPath(new URL('../../web/dist', import.meta.url));
+createApp(db, { webDist }).listen(port, () => console.log(`CocoaTrace on http://localhost:${port}`));

@@ -11,3 +11,14 @@ export function openDb(path = ':memory:'): Db {
   db.exec('PRAGMA foreign_keys = ON');
   return db;
 }
+
+import { SCHEMA } from './schema.js';
+import { seed } from './seed.js';
+
+// Implements: SW-ARC-07 — restore the demo baseline.
+export function resetDb(db: Db): void {
+  db.exec('PRAGMA foreign_keys = OFF');
+  db.exec(SCHEMA);
+  db.exec('PRAGMA foreign_keys = ON');
+  seed(db);
+}
