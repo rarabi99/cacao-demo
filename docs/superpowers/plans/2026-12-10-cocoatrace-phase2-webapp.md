@@ -112,7 +112,7 @@ e2e/
   - `[SW-REC-03]` cart hz + bl, recall B-2250 → total 690, one removed notice.
   - `[SW-HEAT-03]` Lisbon (29 °C), cart 1180 → total 1530; `[SW-HEAT-02]` Seville 34 °C → quote blocked with `['other-date','pickup']`, delivery order 409 `HEAT_BLOCKED`, pickup order 201.
   - `[SW-ALG-03]` order with hz and no ack → 409 `ALLERGEN_ACK_REQUIRED`.
-  - `[SW-REC-02]` add ec... (blocked at add) and Review Focus 1: add bl, recall B-2250, order → 409 `RECALLED_BATCH`.
+  - `[SW-REC-02]` adding ec (recalled B-2207) to a cart → 409 `RECALLED_BATCH`; Review Focus 1: add bl, recall B-2250, then order → 409 `RECALLED_BATCH`, detail `B-2250`.
   - `[SW-SHOP-04]` body with `cardNumber` → 400; valid order → 201 with orderNo.
   - `[SW-ARC-01]` each rule violation refused when calling the API directly.
 - [ ] Implement; commit.
