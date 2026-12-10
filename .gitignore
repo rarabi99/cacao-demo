@@ -4,3 +4,5 @@ xaltriq/vendor/
 .DS_Store
 results/
 dist/
+test-results/
+playwright-report/
