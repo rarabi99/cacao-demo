@@ -59,6 +59,23 @@ describe('cart API', () => {
   });
 });
 
+describe('recall notices', () => {
+  it('[SW-REC-03] the removed notice is reported on every read, not only the first', async () => {
+    const { app, db } = makeApp();
+    await add(app, 's1', 'hz', 1);
+    await add(app, 's1', 'bl', 1);
+    db.prepare("UPDATE batches SET recalled = 1 WHERE id = 'B-2250'").run();
+    await request(app).get('/api/cart/s1'); // e.g. the header's cart counter polls first
+    const c = (await request(app).get('/api/cart/s1')).body as Cart;
+    expect(c.removed).toEqual([{ productId: 'bl', name: 'House blend 70%', reason: 'RECALLED_BATCH', detail: 'B-2250' }]);
+    expect(c.totalCents).toBe(690);
+    const o = await request(app).post('/api/orders').send({ session: 's1', destination: 'Berlin', allergenAck: ['milk', 'nuts'] });
+    expect(o.status).toBe(201);
+    expect(o.body.totalCents).toBe(690);
+    expect((await request(app).get('/api/cart/s1')).body.removed).toEqual([]);
+  });
+});
+
 describe('shipping quote', () => {
   it('[SW-HEAT-02] Seville at 34 °C is blocked with alternatives', async () => {
     const { app } = makeApp();

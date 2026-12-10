@@ -17,7 +17,7 @@ CREATE TABLE forecasts (destination TEXT PRIMARY KEY, temp_c REAL NOT NULL);
 CREATE TABLE carts (session TEXT PRIMARY KEY);
 CREATE TABLE cart_items (
   session TEXT NOT NULL REFERENCES carts(session) ON DELETE CASCADE, product_id TEXT NOT NULL REFERENCES products(id),
-  qty INTEGER NOT NULL, PRIMARY KEY (session, product_id)
+  qty INTEGER NOT NULL, removed_reason TEXT, removed_detail TEXT, PRIMARY KEY (session, product_id)
 );
 CREATE TABLE orders (
   order_no TEXT PRIMARY KEY, session TEXT NOT NULL, destination TEXT NOT NULL, pickup INTEGER NOT NULL,

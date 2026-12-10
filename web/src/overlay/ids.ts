@@ -1,5 +1,5 @@
 // Implements: SW-ARC-04 — the single map from on-screen elements to requirement IDs.
-// SW-ARC-05: test/overlay.test.tsx fails the build if any ID here is not in xaltriq/source.
+// Implements: SW-ARC-05 (checked by test/overlay.test.tsx, which fails the build if any ID here is not in xaltriq/source).
 export const OVERLAY_IDS = {
   'catalog-card': ['SYS-SHOP-01', 'SW-SHOP-02'],
   'allergen-filter': ['SYS-ALG-02', 'SW-ALG-01'],

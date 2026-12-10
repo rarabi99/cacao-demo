@@ -11,6 +11,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: node tools/cli.mjs check
+      - run: npx -w e2e playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: junit-results, path: '**/results/junit.xml' }
+        with:
+          name: test-results-junit
+          path: |
+            api/results/junit.xml
+            web/results/junit.xml
+            e2e/results/junit.xml

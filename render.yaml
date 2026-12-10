@@ -1,0 +1,16 @@
+# One web service: the API serves the tablet app. Demo data lives in memory and resets on restart.
+services:
+  - type: web
+    name: cocoatrace
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: PRESENTER_PASSCODE
+        sync: false # entered in the Render dashboard; never committed

@@ -18,11 +18,13 @@ const CARD_FIELDS = ['card', 'cardnumber', 'cvv', 'cvc', 'pan', 'expiry', 'exp',
 export class Orders {
   constructor(private db: Db, private catalog: Catalog, private weather: WeatherAdapter) {}
 
+  /** Lines still in the cart (not removed by a recall or lost verification). */
   private rawLines(session: string) {
-    return this.db.prepare('SELECT product_id, qty FROM cart_items WHERE session = ? ORDER BY rowid').all(session) as { product_id: string; qty: number }[];
+    return this.db.prepare('SELECT product_id, qty FROM cart_items WHERE session = ? AND removed_reason IS NULL ORDER BY rowid').all(session) as { product_id: string; qty: number }[];
   }
 
-  // Implements: SW-SHOP-03, SW-REC-03 — read cart; recalled or no-longer-verified items are dropped with a notice.
+  // Implements: SW-SHOP-03, SW-REC-03 — read cart; recalled or no-longer-verified items are flagged as removed
+  // and reported with a notice on every read until the order is placed or the line is deleted.
   cart(session: string): Cart {
     const items: CartLine[] = [];
     const removed: Cart['removed'] = [];
@@ -32,12 +34,15 @@ export class Orders {
       const p = x.product;
       const drop = p.recalled ? { reason: 'RECALLED_BATCH' as const, detail: p.batch } : !x.verified ? { reason: 'ORIGIN_UNVERIFIED' as const } : undefined;
       if (drop) {
-        this.db.prepare('DELETE FROM cart_items WHERE session = ? AND product_id = ?').run(session, p.id);
-        removed.push({ productId: p.id, name: p.name, ...drop });
+        this.db.prepare('UPDATE cart_items SET removed_reason = ?, removed_detail = ? WHERE session = ? AND product_id = ?')
+          .run(drop.reason, drop.detail ?? null, session, p.id);
         continue;
       }
       items.push({ productId: p.id, name: p.name, qty: l.qty, priceCents: p.priceCents, contains: p.contains, mayContain: p.mayContain });
     }
+    const gone = this.db.prepare(`SELECT c.product_id, p.name, c.removed_reason, c.removed_detail FROM cart_items c JOIN products p ON p.id = c.product_id
+      WHERE c.session = ? AND c.removed_reason IS NOT NULL ORDER BY c.rowid`).all(session) as { product_id: string; name: string; removed_reason: Reason; removed_detail: string | null }[];
+    for (const g of gone) removed.push({ productId: g.product_id, name: g.name, reason: g.removed_reason, ...(g.removed_detail ? { detail: g.removed_detail } : {}) });
     return { session, items, removed, totalCents: items.reduce((s, i) => s + i.qty * i.priceCents, 0) };
   }
 
@@ -52,17 +57,18 @@ export class Orders {
   add(session: string, productId: unknown, qty: unknown): Cart {
     if (typeof productId !== 'string' || !validQty(qty)) throw invalid('productId and qty 1-20 required');
     this.sellable(productId);
-    const cur = (this.db.prepare('SELECT qty FROM cart_items WHERE session = ? AND product_id = ?').get(session, productId) as { qty: number } | undefined)?.qty ?? 0;
+    const row = this.db.prepare('SELECT qty, removed_reason FROM cart_items WHERE session = ? AND product_id = ?').get(session, productId) as { qty: number; removed_reason: string | null } | undefined;
+    const cur = row && row.removed_reason === null ? row.qty : 0;
     if (cur + qty > MAX_QTY) throw invalid(`at most ${MAX_QTY} per product`);
     this.db.prepare('INSERT OR IGNORE INTO carts (session) VALUES (?)').run(session);
-    this.db.prepare('INSERT INTO cart_items (session, product_id, qty) VALUES (?,?,?) ON CONFLICT(session, product_id) DO UPDATE SET qty = excluded.qty')
+    this.db.prepare('INSERT INTO cart_items (session, product_id, qty) VALUES (?,?,?) ON CONFLICT(session, product_id) DO UPDATE SET qty = excluded.qty, removed_reason = NULL, removed_detail = NULL')
       .run(session, productId, cur + qty);
     return this.cart(session);
   }
 
   setQty(session: string, productId: string, qty: unknown): Cart {
     if (!validQty(qty)) throw invalid('qty 1-20 required');
-    const r = this.db.prepare('UPDATE cart_items SET qty = ? WHERE session = ? AND product_id = ?').run(qty, session, productId);
+    const r = this.db.prepare('UPDATE cart_items SET qty = ? WHERE session = ? AND product_id = ? AND removed_reason IS NULL').run(qty, session, productId);
     if (r.changes === 0) throw new ApiError(404, 'NOT_FOUND');
     return this.cart(session);
   }

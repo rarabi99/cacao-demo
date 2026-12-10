@@ -21,7 +21,6 @@ function refusal(e: unknown): string {
 
 export function Checkout({ session, onCartChange }: { session: string; onCartChange?: () => void }) {
   const [cart, setCart] = useState<Cart | null>(null);
-  const [removed, setRemoved] = useState<Cart['removed']>([]);
   const [destination, setDestination] = useState<string>('Berlin');
   const [quote, setQuote] = useState<ShippingQuote | null>(null);
   const [pickup, setPickup] = useState(false);
@@ -30,10 +29,7 @@ export function Checkout({ session, onCartChange }: { session: string; onCartCha
   const [done, setDone] = useState<{ orderNo: string; totalCents: number } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const loadCart = () => api.cart(session).then(c => {
-    setCart(c);
-    if (c.removed.length) { setRemoved(r => [...r, ...c.removed]); onCartChange?.(); }
-  }, () => {});
+  const loadCart = () => api.cart(session).then(setCart, () => {});
   // Implements: SW-REC-04, SW-HEAT-04 — cart and quote refreshed every 3 s.
   usePoll(() => { void loadCart(); }, [session]);
   usePoll(() => { api.quote(destination).then(setQuote, () => {}); }, [destination]);
@@ -67,7 +63,7 @@ export function Checkout({ session, onCartChange }: { session: string; onCartCha
   return (
     <section className="checkout">
       <h1>Your cart <Req k="cart-lines" /></h1>
-      {removed.map((r, i) => <p key={i} className="notice recall-notice">{removedText(r)} <Req k="removed-notice" /></p>)}
+      {cart.removed.map((r, i) => <p key={i} className="notice recall-notice">{removedText(r)} <Req k="removed-notice" /></p>)}
       {cart.items.length === 0 ? <p className="empty">Your cart is empty. <a href="#/">Browse bars</a></p> : (
         <ul className="lines">
           {cart.items.map(l => (

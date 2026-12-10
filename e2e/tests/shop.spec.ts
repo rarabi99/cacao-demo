@@ -33,7 +33,7 @@ test('[SYS-SHOP-03] checkout with simulated payment returns an order number', as
   await expect(page.getByText(/Order CT-\d{5} is confirmed/)).toBeVisible();
 });
 
-test('[SYS-SHOP-04] every screen fits the tablet with 44 px touch targets', async ({ page }) => {
+test('[SYS-SHOP-04] [SW-SHOP-05] every screen fits the tablet with 44 px touch targets', async ({ page }) => {
   await addToCart(page, 'hz');
   const check = async (where: string) => {
     await page.waitForLoadState('networkidle');

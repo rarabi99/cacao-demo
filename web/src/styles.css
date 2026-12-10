@@ -1,3 +1,4 @@
+/* Implements: SW-SHOP-05 — responsive 768–1366 px layout, 44 × 44 px minimum touch targets. */
 :root {
   --cream: #fbf6ef; --paper: #fffdf9; --cocoa: #4a2c1f; --cocoa-2: #7a4b34; --line: #e8dccd;
   --ok: #2e6b3a; --ok-bg: #e7f2e6; --recall: #a4231c; --recall-bg: #fbe5e2; --heat: #9a4a07; --heat-bg: #fdf0dc;
