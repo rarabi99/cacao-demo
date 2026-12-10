@@ -101,3 +101,25 @@ select { padding: 0 .8rem; border-radius: 10px; border: 2px solid var(--line); b
   .product-layout { grid-template-columns: 1fr; }
   .bar-art.big { height: 160px; }
 }
+
+/* Requirement-ID overlay (SW-ARC-04) */
+.req-chips { display: inline-flex; flex-wrap: wrap; gap: .25rem; margin: .15rem .3rem; vertical-align: middle; }
+.req-chip { font: 600 .72rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: #fff; background: var(--chip);
+  padding: .05rem .4rem; border-radius: 6px; letter-spacing: .02em; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.banner-wrap .req-chips { margin: -.2rem 0 .4rem; }
+
+/* Presenter */
+.presenter { max-width: 820px; }
+.login { max-width: 360px; display: grid; gap: .6rem; margin: 2rem auto; background: var(--paper); padding: 1.5rem; border-radius: 14px; border: 1px solid var(--line); }
+.login input { min-height: 44px; font: inherit; padding: 0 .8rem; border-radius: 10px; border: 2px solid var(--line); }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem; display: grid; gap: .4rem; }
+.panel.row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.switch { display: flex; align-items: center; gap: .8rem; background: none; border: 0; text-align: left; color: var(--cocoa); cursor: pointer; padding: 0; }
+.switch-track { flex: none; width: 52px; height: 30px; border-radius: 15px; background: #cbb9a9; position: relative; transition: background .15s; }
+.switch-dot { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch[aria-checked=true] .switch-track { background: var(--cocoa); }
+.switch[aria-checked=true] .switch-dot { transform: translateX(22px); }
+.slider { display: grid; grid-template-columns: 6rem 1fr 4.5rem; align-items: center; gap: .8rem; }
+.slider input { width: 100%; min-height: 44px; accent-color: var(--cocoa); }
+.temp { font-weight: 700; text-align: right; } .temp.warm { color: var(--heat); } .temp.hot { color: var(--recall); }
+@media (prefers-reduced-motion: reduce) { .switch-track, .switch-dot, .card { transition: none; } }

@@ -3,6 +3,7 @@ import { api, ApiError, DESTINATIONS, type Cart, type ShippingQuote } from '../a
 import { euro } from '../format';
 import { usePoll } from '../usePoll';
 import { AllergenBadges } from '../components/AllergenBadges';
+import { Req } from '../overlay/Overlay';
 
 const removedText = (r: Cart['removed'][number]) =>
   r.reason === 'RECALLED_BATCH' ? `${r.name} was removed: batch ${r.detail} was recalled.` : `${r.name} was removed: its origin is no longer verified.`;
@@ -65,8 +66,8 @@ export function Checkout({ session, onCartChange }: { session: string; onCartCha
 
   return (
     <section className="checkout">
-      <h1>Your cart</h1>
-      {removed.map((r, i) => <p key={i} className="notice recall-notice">{removedText(r)}</p>)}
+      <h1>Your cart <Req k="cart-lines" /></h1>
+      {removed.map((r, i) => <p key={i} className="notice recall-notice">{removedText(r)} <Req k="removed-notice" /></p>)}
       {cart.items.length === 0 ? <p className="empty">Your cart is empty. <a href="#/">Browse bars</a></p> : (
         <ul className="lines">
           {cart.items.map(l => (
@@ -96,23 +97,25 @@ export function Checkout({ session, onCartChange }: { session: string; onCartCha
         </div>
 
         {/* Implements: SW-HEAT-04 — shipping condition banner above the pay button. */}
-        {quote && (
+        {quote && (<div className="banner-wrap">
           <div role="status" aria-label="Shipping" className={`banner ${quote.condition}`}>
             {quote.condition === 'standard' && <>Standard shipping · forecast {quote.tempC} °C</>}
             {quote.condition === 'insulated' && <>Insulated packaging · forecast {quote.tempC} °C · +{euro(quote.surchargeCents)}</>}
             {quote.condition === 'blocked' && <>Too hot to ship · forecast {quote.tempC} °C · choose store pickup or another date</>}
           </div>
-        )}
+          <Req k="heat-banner" />
+        </div>)}
         {blocked && (
           <label className="check">
             <input type="checkbox" checked={pickup} onChange={e => setPickup(e.target.checked)} /> Collect by store pickup instead
+            <Req k="pickup" />
           </label>
         )}
 
         {/* Implements: SW-ALG-03 — every declared allergen must be acknowledged. */}
         {declared.length > 0 && (
           <fieldset className="ack">
-            <legend>Please confirm you have seen the allergens</legend>
+            <legend>Please confirm you have seen the allergens <Req k="allergen-ack" /></legend>
             {declared.map(a => (
               <label key={a} className="check">
                 <input type="checkbox" checked={ack.includes(a)} onChange={e => setAck(x => e.target.checked ? [...x, a] : x.filter(y => y !== a))} /> This order contains {a}
@@ -123,6 +126,7 @@ export function Checkout({ session, onCartChange }: { session: string; onCartCha
 
         {error && <p className="notice warn" role="alert">{error}</p>}
         <button type="button" className="btn primary pay" disabled={!canPay} onClick={pay}>Pay {euro(total)}</button>
+        <Req k="pay" />
         <p className="fineprint">Simulated payment — no card details are collected.</p>
       </>}
     </section>

@@ -4,6 +4,7 @@ import { euro } from '../format';
 import { usePoll } from '../usePoll';
 import { AllergenBadges } from '../components/AllergenBadges';
 import { BarArt } from '../components/BarArt';
+import { Req } from '../overlay/Overlay';
 
 const ALLERGENS = ['milk', 'nuts', 'soy'];
 
@@ -27,6 +28,7 @@ export function Catalog() {
         {ALLERGENS.map(a => (
           <button key={a} type="button" className="chip" aria-pressed={exclude.includes(a)} onClick={() => toggle(a)}>No {a}</button>
         ))}
+        <Req k="allergen-filter" />
       </div>
       {error && <p className="notice warn" role="alert">Can't reach the shop right now. Retrying…</p>}
       {products && products.length === 0 && (
@@ -41,10 +43,14 @@ export function Catalog() {
             <BarArt name={p.name} />
             <div className="card-body">
               <h2>{p.name}</h2>
+              <Req k="catalog-card" />
               <p className="price">{euro(p.priceCents)}</p>
               <AllergenBadges contains={p.contains} mayContain={p.mayContain} />
+              {p.contains.length + p.mayContain.length > 0 && <Req k="allergen-badges" />}
               <p className="status">
-                {p.recalled ? <span className="badge recall">Recalled · {p.batch}</span> : <span className="badge ok">Deforestation-free</span>}
+                {p.recalled
+                  ? <><span className="badge recall">Recalled · {p.batch}</span><Req k="recall-badge" /></>
+                  : <><span className="badge ok">Deforestation-free</span><Req k="origin-badge" /></>}
               </p>
             </div>
           </a>
