@@ -1,0 +1,321 @@
+# ---------- Shop core ----------
+- id: SW-SHOP-01
+  feature: shop
+  type: Functional
+  derivedFrom: [SYS-SHOP-01]
+  summary: SW-SHOP-01 Catalog API lists sellable products
+  description: |
+    Derived from: SYS-SHOP-01
+    SWA-CATALOG-API shall provide GET /api/products returning each sellable product with id, name, price in euro cents, allergens (contains, mayContain), batch number, recall status and origin verification.
+    Acceptance criteria:
+    - Response contains every field above for each product.
+
+- id: SW-SHOP-02
+  feature: shop
+  type: Functional
+  derivedFrom: [SYS-SHOP-01]
+  summary: SW-SHOP-02 Catalog screen shows product cards
+  description: |
+    Derived from: SYS-SHOP-01
+    SWA-UI-CATALOG shall render one card per product with name, price formatted as EUR with two decimals, allergen badges and status badge, and open the product page on tap.
+    Acceptance criteria:
+    - A product priced 590 cents shows "€5.90".
+
+- id: SW-SHOP-03
+  feature: shop
+  type: Functional
+  derivedFrom: [SYS-SHOP-02]
+  summary: SW-SHOP-03 Cart API keeps the cart per tablet session
+  description: |
+    Derived from: SYS-SHOP-02
+    SWA-ORDER-SVC shall provide endpoints to read, add, change and remove cart items for a session id stored on the tablet, and shall return the recalculated total with every response.
+    Acceptance criteria:
+    - Adding 2 × €5.90 returns total 1180 cents.
+    - The same session id returns the same cart after reload.
+
+- id: SW-SHOP-04
+  feature: shop
+  type: Functional
+  derivedFrom: [SYS-SHOP-03]
+  summary: SW-SHOP-04 Order API accepts orders with simulated payment
+  description: |
+    Derived from: SYS-SHOP-03
+    SWA-ORDER-SVC shall provide POST /api/orders that runs all rules, records the order with a simulated payment reference and returns an order number and total. The API shall accept no card data fields.
+    Acceptance criteria:
+    - A valid order returns status 201 with order number and total.
+    - A request containing a card number field is refused.
+
+- id: SW-SHOP-05
+  feature: shop
+  type: Non-functional
+  derivedFrom: [SYS-SHOP-04]
+  summary: SW-SHOP-05 Responsive tablet layout with 44 px touch targets
+  description: |
+    Derived from: SYS-SHOP-04
+    The tablet web app shall use a responsive layout for 768–1366 px wide viewports in both orientations, with a minimum hit area of 44 × 44 px on every button, link and checkbox.
+    Acceptance criteria:
+    - Automated check on iPad landscape and portrait finds no element under 44 × 44 px and no horizontal scroll.
+
+# ---------- Allergen safety ----------
+- id: SW-ALG-01
+  feature: alg
+  type: Functional
+  derivedFrom: [SYS-ALG-02]
+  summary: SW-ALG-01 Allergen filter in catalog API and screen
+  description: |
+    Derived from: SYS-ALG-02
+    SWA-CATALOG-API shall accept an "exclude" list of allergens and omit products whose contains or mayContain lists include any of them; SWA-UI-CATALOG shall offer toggle chips for milk, nuts and soy that set this list.
+    Acceptance criteria:
+    - exclude=milk omits a product with mayContain [milk].
+    - With no match, the screen shows how to clear the filter.
+
+- id: SW-ALG-02
+  feature: alg
+  type: Functional
+  derivedFrom: [SYS-ALG-01]
+  summary: SW-ALG-02 Non-collapsible allergen panel on product page
+  description: |
+    Derived from: SYS-ALG-01
+    SWA-UI-PRODUCT shall render an allergen panel listing "Contains" and "May contain" allergens as static content with no collapse, close or hide control.
+    Acceptance criteria:
+    - The panel is visible on load and has no interactive control.
+
+- id: SW-ALG-03
+  feature: alg
+  type: Functional
+  derivedFrom: [SYS-ALG-03]
+  summary: SW-ALG-03 Order API requires allergen acknowledgement
+  description: |
+    Derived from: SYS-ALG-03
+    AllergenRule in SWA-RULES shall refuse an order whose items declare allergens unless the request carries an acknowledgement listing exactly those allergens; SWA-UI-CHECKOUT shall show the acknowledgement checkbox naming them.
+    Acceptance criteria:
+    - Order with milk items and no acknowledgement → refused with reason ALLERGEN_ACK_REQUIRED.
+    - Order with matching acknowledgement → accepted.
+
+- id: SW-ALG-04
+  feature: alg
+  type: Functional
+  derivedFrom: [SYS-ALG-01]
+  summary: SW-ALG-04 Allergen badges on cards and checkout lines
+  description: |
+    Derived from: SYS-ALG-01
+    SWA-UI-CATALOG and SWA-UI-CHECKOUT shall show an allergen badge for each "contains" allergen and a distinct "may contain" badge for each precautionary allergen.
+    Acceptance criteria:
+    - A bar with contains [milk, nuts] and mayContain [soy] shows three badges, one marked "may".
+
+# ---------- Heat-safe shipping ----------
+- id: SW-HEAT-01
+  feature: heat
+  type: Functional
+  derivedFrom: [SYS-HEAT-01, SYS-HEAT-02]
+  summary: SW-HEAT-01 HeatRule classifies the forecast
+  description: |
+    Derived from: SYS-HEAT-01, SYS-HEAT-02
+    HeatRule in SWA-RULES shall classify a forecast temperature t (°C) as "standard" when t ≤ 25, "insulated" when 25 < t ≤ 32 and "blocked" when t > 32.
+    Acceptance criteria:
+    - 25 → standard; 25.1 → insulated; 32 → insulated; 32.1 → blocked.
+
+- id: SW-HEAT-02
+  feature: heat
+  type: Functional
+  derivedFrom: [SYS-HEAT-02]
+  summary: SW-HEAT-02 Shipping quote and orders blocked above 32 °C
+  description: |
+    Derived from: SYS-HEAT-02
+    SWA-ORDER-SVC shall return a shipping quote with condition "blocked" and the alternatives "other date" and "store pickup" when HeatRule returns blocked, and shall refuse delivery orders for that date.
+    Acceptance criteria:
+    - Forecast 33 °C → quote blocked with two alternatives; delivery order refused with reason HEAT_BLOCKED.
+    - Store pickup order is accepted.
+
+- id: SW-HEAT-03
+  feature: heat
+  type: Functional
+  derivedFrom: [SYS-HEAT-01]
+  summary: SW-HEAT-03 Insulated surcharge of €3.50
+  description: |
+    Derived from: SYS-HEAT-01
+    SWA-ORDER-SVC shall add 350 cents to the order total when HeatRule returns insulated.
+    Acceptance criteria:
+    - Cart 1180 cents at 30 °C → total 1530 cents.
+
+- id: SW-HEAT-04
+  feature: heat
+  type: Functional
+  derivedFrom: [SYS-HEAT-03]
+  summary: SW-HEAT-04 Shipping banner on checkout
+  description: |
+    Derived from: SYS-HEAT-03
+    SWA-UI-CHECKOUT shall show a banner with the shipping condition, forecast temperature and surcharge above the pay button, refreshed whenever the quote changes.
+    Acceptance criteria:
+    - At 30 °C the banner reads insulated packaging, 30 °C, €3.50.
+
+# ---------- Batch recall ----------
+- id: SW-REC-01
+  feature: rec
+  type: Functional
+  derivedFrom: [SYS-REC-03]
+  summary: SW-REC-01 Product data exposes recall status
+  description: |
+    Derived from: SYS-REC-03
+    SWA-CATALOG-API shall include recalled: true/false and the batch number for every product; SWA-UI-CATALOG and SWA-UI-PRODUCT shall show "Recalled · <batch>" and hide add-to-cart when recalled.
+    Acceptance criteria:
+    - Recalled product shows the badge and no add-to-cart button.
+
+- id: SW-REC-02
+  feature: rec
+  type: Functional
+  derivedFrom: [SYS-REC-01]
+  summary: SW-REC-02 Order API refuses recalled batches
+  description: |
+    Derived from: SYS-REC-01
+    RecallRule in SWA-RULES shall refuse an order containing any item from a recalled batch with reason RECALLED_BATCH and the batch number.
+    Acceptance criteria:
+    - Order with an item from batch B-2207 after its recall → refused, reason RECALLED_BATCH, batch B-2207.
+
+- id: SW-REC-03
+  feature: rec
+  type: Functional
+  derivedFrom: [SYS-REC-02]
+  summary: SW-REC-03 Cart drops recalled items with a notice
+  description: |
+    Derived from: SYS-REC-02
+    SWA-ORDER-SVC shall return recalled cart items as removed with a notice and exclude them from the total; SWA-UI-CHECKOUT shall show the notice on the line.
+    Acceptance criteria:
+    - Cart [B-2244 €6.90, B-2250 €6.20], B-2250 recalled → total 690 cents and one notice.
+
+- id: SW-REC-04
+  feature: rec
+  type: Non-functional
+  derivedFrom: [SYS-REC-01]
+  summary: SW-REC-04 Recall effective on the next request
+  description: |
+    Derived from: SYS-REC-01
+    The API shall read recall status from the database on every catalog, cart and order request, without caching, and the tablet shall refresh catalog and cart at least every 3 seconds while visible.
+    Acceptance criteria:
+    - An order placed immediately after the recall call is refused.
+    - The tablet shows the recall within 5 seconds without manual reload.
+
+# ---------- Origin compliance ----------
+- id: SW-ORI-01
+  feature: ori
+  type: Functional
+  derivedFrom: [SYS-ORI-01]
+  summary: SW-ORI-01 OriginRule checks every origin batch
+  description: |
+    Derived from: SYS-ORI-01
+    OriginRule in SWA-RULES shall ask SWA-ORIGIN-ADAPTER for the verification of every origin batch of a product and return verified only if all batches are verified.
+    Acceptance criteria:
+    - Two batches, one unverified → not verified.
+
+- id: SW-ORI-02
+  feature: ori
+  type: Functional
+  derivedFrom: [SYS-ORI-01]
+  summary: SW-ORI-02 Catalog and orders exclude unverified products
+  description: |
+    Derived from: SYS-ORI-01
+    SWA-CATALOG-API shall omit products that OriginRule does not verify, and SWA-ORDER-SVC shall refuse them with reason ORIGIN_UNVERIFIED.
+    Acceptance criteria:
+    - Unverified product is absent from GET /api/products and refused in an order.
+
+- id: SW-ORI-03
+  feature: ori
+  type: Functional
+  derivedFrom: [SYS-ORI-02]
+  summary: SW-ORI-03 Origin journey component
+  description: |
+    Derived from: SYS-ORI-02
+    SWA-UI-PRODUCT shall render the journey steps farm or co-operative → fermentation site → factory → batch → "Your box" in that order from the product's origin data.
+    Acceptance criteria:
+    - All five steps appear in order for each product.
+
+- id: SW-ORI-04
+  feature: ori
+  type: Functional
+  derivedFrom: [SYS-ORI-03]
+  summary: SW-ORI-04 Verification date on product page
+  description: |
+    Derived from: SYS-ORI-03
+    SWA-UI-PRODUCT shall show "Deforestation-free, verified <d MMM yyyy>" using the latest verification date returned by the origin adapter.
+    Acceptance criteria:
+    - Verification on 2026-11-02 shows "verified 2 Nov 2026".
+
+# ---------- Architecture ----------
+- id: SW-ARC-01
+  feature: swarch
+  type: Non-functional
+  derivedFrom: [SYS-ARC-01]
+  summary: SW-ARC-01 All rules run in the API
+  description: |
+    Derived from: SYS-ARC-01
+    SWA-CATALOG-API and SWA-ORDER-SVC shall call AllergenRule, HeatRule, RecallRule and OriginRule before every response that lists products or accepts an order; the web app shall contain no rule logic.
+    Acceptance criteria:
+    - API tests that bypass the UI are refused for each rule violation.
+
+- id: SW-ARC-02
+  feature: swarch
+  type: Non-functional
+  derivedFrom: [SYS-ARC-02]
+  summary: SW-ARC-02 Adapter interfaces with simulated implementations
+  description: |
+    Derived from: SYS-ARC-02
+    SWA-WEATHER-ADAPTER and SWA-ORIGIN-ADAPTER shall be interfaces; the deployed service shall use simulated implementations backed by the database and shall make no outbound network calls.
+    Acceptance criteria:
+    - The test suite passes with outbound network access disabled.
+
+- id: SW-ARC-03
+  feature: swarch
+  type: Non-functional
+  derivedFrom: [SYS-ARC-03]
+  summary: SW-ARC-03 Presenter endpoints require the passcode
+  description: |
+    Derived from: SYS-ARC-03
+    SWA-PRESENTER-API shall refuse every request without a valid presenter token (status 401); the token is issued only for the configured demo passcode.
+    Acceptance criteria:
+    - Recall request without token → 401; with token → 200.
+    - Wrong passcode → no token.
+
+- id: SW-ARC-04
+  feature: swarch
+  type: Functional
+  derivedFrom: [SYS-ARC-04]
+  summary: SW-ARC-04 Requirement-ID overlay from one ID map
+  description: |
+    Derived from: SYS-ARC-04
+    SWA-ID-OVERLAY shall keep the mapping of UI elements to requirement IDs in one module and, when switched on, render an ID chip beside each mapped element. The overlay state shall default to off.
+    Acceptance criteria:
+    - On load no chips are rendered; after switching on, chips appear on every mapped element.
+
+- id: SW-ARC-05
+  feature: swarch
+  type: Non-functional
+  derivedFrom: [SYS-ARC-04]
+  summary: SW-ARC-05 Overlay IDs exist in the requirement set
+  description: |
+    Derived from: SYS-ARC-04
+    The build shall check that every ID in the overlay map exists in the CocoaTrace requirement source, and shall fail otherwise.
+    Acceptance criteria:
+    - An unknown ID in the map fails the test suite, naming the ID.
+
+- id: SW-ARC-06
+  feature: swarch
+  type: Functional
+  derivedFrom: [SYS-ARC-02, SYS-ARC-03]
+  summary: SW-ARC-06 Presenter controls for forecast and recalls
+  description: |
+    Derived from: SYS-ARC-02, SYS-ARC-03
+    SWA-UI-PRESENTER shall let an authorised presenter set the forecast temperature (10–40 °C) per destination and recall or un-recall any batch, via SWA-PRESENTER-API.
+    Acceptance criteria:
+    - Setting 35 °C makes the next shipping quote blocked.
+    - Recalling a batch makes its product show as recalled.
+
+- id: SW-ARC-07
+  feature: swarch
+  type: Functional
+  derivedFrom: [SYS-ARC-05]
+  summary: SW-ARC-07 Reset endpoint restores the seed data
+  description: |
+    Derived from: SYS-ARC-05
+    SWA-PRESENTER-API shall provide POST /api/presenter/reset that restores SWA-DB to the seed baseline (products, batches, recall B-2207, forecast 34 °C for Seville, empty carts and orders).
+    Acceptance criteria:
+    - After reset, GET /api/products equals the seed snapshot.

@@ -1,0 +1,251 @@
+# ---------- Shop core ----------
+- id: SYS-SHOP-01
+  feature: shop
+  type: Functional
+  derivedFrom: [STK-05]
+  summary: SYS-SHOP-01 Show a catalog of chocolate bars
+  description: |
+    Derived from: STK-05
+    The system shall present a catalog of sellable chocolate bars showing, for each bar, its name, price in EUR, allergen badges, recall status and origin verification status.
+    Acceptance criteria:
+    - Every listed bar shows name, price (EUR, two decimals), allergen badges and origin status.
+    - Selecting a bar opens its product page.
+
+- id: SYS-SHOP-02
+  feature: shop
+  type: Functional
+  derivedFrom: [STK-05]
+  summary: SYS-SHOP-02 Let shoppers manage a cart
+  description: |
+    Derived from: STK-05
+    The system shall let the shopper add bars to a cart, change quantities and remove bars, and shall show the cart total at all times.
+    Acceptance criteria:
+    - Adding, changing and removing items updates the total immediately.
+    - The cart survives a page reload on the same tablet.
+
+- id: SYS-SHOP-03
+  feature: shop
+  type: Functional
+  derivedFrom: [STK-05]
+  summary: SYS-SHOP-03 Check out with simulated payment
+  description: |
+    Derived from: STK-05
+    The system shall let the shopper place an order with a simulated payment, without entering or storing real card data, and shall show an order confirmation.
+    Acceptance criteria:
+    - No field asks for card number, expiry or security code.
+    - A successful order shows an order number and total.
+
+- id: SYS-SHOP-04
+  feature: shop
+  type: Non-functional
+  derivedFrom: [STK-05]
+  summary: SYS-SHOP-04 Be usable on a tablet by touch
+  description: |
+    Derived from: STK-05
+    The system shall be fully usable on a tablet browser in landscape and portrait orientation, with all interactive elements at least 44 × 44 px.
+    Acceptance criteria:
+    - All screens work at 1024 × 768 and 768 × 1024 without horizontal scrolling.
+    - No interactive element is smaller than 44 × 44 px.
+
+# ---------- Allergen safety ----------
+- id: SYS-ALG-01
+  feature: alg
+  type: Functional
+  derivedFrom: [STK-01]
+  summary: SYS-ALG-01 Always show declared allergens
+  description: |
+    Derived from: STK-01
+    The system shall show the declared allergens ("contains") and precautionary allergens ("may contain") of a bar on the catalog card, on the product page and on every checkout line, and shall not allow them to be hidden.
+    Acceptance criteria:
+    - Allergens appear on all three places for every bar that declares any.
+    - There is no control that collapses or hides the allergen information.
+
+- id: SYS-ALG-02
+  feature: alg
+  type: Functional
+  derivedFrom: [STK-02]
+  summary: SYS-ALG-02 Filter out bars by allergen
+  description: |
+    Derived from: STK-02
+    The system shall let the shopper select one or more allergens and shall then hide every bar that contains or may contain any selected allergen.
+    Acceptance criteria:
+    - Selecting "milk" hides bars that contain or may contain milk.
+    - Clearing the filter shows all sellable bars again.
+    - When no bar matches, the shopper is told so and how to clear the filter.
+
+- id: SYS-ALG-03
+  feature: alg
+  type: Functional
+  derivedFrom: [STK-01]
+  summary: SYS-ALG-03 Require allergen acknowledgement at checkout
+  description: |
+    Derived from: STK-01
+    When an order contains at least one bar with declared allergens, the system shall require the shopper to acknowledge the listed allergens before payment, and shall refuse the order without that acknowledgement.
+    Acceptance criteria:
+    - The acknowledgement names every declared allergen in the order.
+    - An order without acknowledgement is refused, even if sent directly to the API.
+
+# ---------- Heat-safe shipping ----------
+- id: SYS-HEAT-01
+  feature: heat
+  type: Functional
+  derivedFrom: [STK-04]
+  summary: SYS-HEAT-01 Add insulated packaging above 25 °C
+  description: |
+    Derived from: STK-04
+    When the forecast temperature at the delivery destination on the delivery date is above 25 °C and not above 32 °C, the system shall ship with insulated packaging and add a surcharge of €3.50.
+    Acceptance criteria:
+    - 26 °C and 32 °C give insulated packaging with €3.50 added to the total.
+    - 25 °C gives standard shipping with no surcharge.
+
+- id: SYS-HEAT-02
+  feature: heat
+  type: Functional
+  derivedFrom: [STK-04]
+  summary: SYS-HEAT-02 Block shipping above 32 °C
+  description: |
+    Derived from: STK-04
+    When the forecast temperature at the delivery destination on the delivery date is above 32 °C, the system shall not ship the order and shall offer another delivery date or store pickup.
+    Acceptance criteria:
+    - 33 °C blocks shipping; the order cannot be paid with delivery on that date.
+    - The shopper is offered another date and store pickup.
+
+- id: SYS-HEAT-03
+  feature: heat
+  type: Functional
+  derivedFrom: [STK-04]
+  summary: SYS-HEAT-03 Show shipping condition before payment
+  description: |
+    Derived from: STK-04
+    The system shall show the shipping condition (standard, insulated with surcharge, or blocked), the forecast temperature and any surcharge on the checkout screen before the shopper pays.
+    Acceptance criteria:
+    - The checkout screen shows condition, temperature and surcharge before the pay button.
+
+# ---------- Batch recall ----------
+- id: SYS-REC-01
+  feature: rec
+  type: Functional
+  derivedFrom: [STK-03]
+  summary: SYS-REC-01 Stop sale of a recalled batch within 5 seconds
+  description: |
+    Derived from: STK-03
+    When a production batch is recalled, the system shall make every bar from that batch unsellable within 5 seconds, and shall refuse any order containing it.
+    Acceptance criteria:
+    - Within 5 seconds of the recall, an order containing the batch is refused.
+    - The refusal names the recalled batch.
+
+- id: SYS-REC-02
+  feature: rec
+  type: Functional
+  derivedFrom: [STK-03]
+  summary: SYS-REC-02 Remove recalled items from carts
+  description: |
+    Derived from: STK-03
+    The system shall remove bars from a recalled batch from any cart and shall tell the shopper which item was removed and why.
+    Acceptance criteria:
+    - A cart containing the recalled bar shows it as removed with a recall notice.
+    - The cart total excludes the removed item.
+
+- id: SYS-REC-03
+  feature: rec
+  type: Functional
+  derivedFrom: [STK-03]
+  summary: SYS-REC-03 Show recall status on the product
+  description: |
+    Derived from: STK-03
+    The system shall show a recalled bar as "Recalled" with its batch number on the catalog card and product page, without an add-to-cart option.
+    Acceptance criteria:
+    - The recalled bar shows "Recalled" and the batch number.
+    - No add-to-cart control is offered for it.
+
+# ---------- Origin compliance ----------
+- id: SYS-ORI-01
+  feature: ori
+  type: Functional
+  derivedFrom: [STK-06]
+  summary: SYS-ORI-01 List only verified deforestation-free bars
+  description: |
+    Derived from: STK-06
+    The system shall list a bar for sale only if every origin batch it contains is verified deforestation-free by the origin registry.
+    Acceptance criteria:
+    - A bar with one unverified origin batch is not listed and cannot be ordered.
+    - A bar whose batches are all verified is listed.
+
+- id: SYS-ORI-02
+  feature: ori
+  type: Functional
+  derivedFrom: [STK-07]
+  summary: SYS-ORI-02 Show the origin journey from farm to box
+  description: |
+    Derived from: STK-07
+    The system shall show on each product page the origin journey of the bar: farm or co-operative, fermentation site, factory, production batch and the shopper's box.
+    Acceptance criteria:
+    - All five journey steps are shown in order for every listed bar.
+
+- id: SYS-ORI-03
+  feature: ori
+  type: Functional
+  derivedFrom: [STK-06]
+  summary: SYS-ORI-03 Show the verification date
+  description: |
+    Derived from: STK-06
+    The system shall show on each product page that the bar's origin is verified deforestation-free and the date of the verification.
+    Acceptance criteria:
+    - The product page shows "Deforestation-free, verified <date>".
+
+# ---------- System architecture ----------
+- id: SYS-ARC-01
+  feature: sysarch
+  type: Non-functional
+  derivedFrom: [STK-03, STK-04, STK-06]
+  summary: SYS-ARC-01 Enforce all rules on the server
+  description: |
+    Derived from: STK-03, STK-04, STK-06
+    The system shall enforce the allergen, heat, recall and origin rules on the server, so that an outdated or manipulated tablet screen cannot bypass them.
+    Acceptance criteria:
+    - Orders sent directly to the API that break any rule are refused.
+
+- id: SYS-ARC-02
+  feature: sysarch
+  type: Non-functional
+  derivedFrom: [STK-08]
+  summary: SYS-ARC-02 Simulate external services
+  description: |
+    Derived from: STK-08
+    The system shall use simulated weather-forecast and origin-registry services inside the deployed service, so that it works without any internet connection to third parties.
+    Acceptance criteria:
+    - All features work with outbound internet access to third parties blocked.
+
+- id: SYS-ARC-03
+  feature: sysarch
+  type: Non-functional
+  derivedFrom: [STK-08]
+  summary: SYS-ARC-03 Protect the presenter panel with a passcode
+  description: |
+    Derived from: STK-08
+    The system shall make presenter controls (forecast, recalls, regulator rule, reset, overlay) available only after entering the demo passcode.
+    Acceptance criteria:
+    - Presenter controls and their API endpoints refuse access without the passcode.
+
+- id: SYS-ARC-04
+  feature: sysarch
+  type: Functional
+  derivedFrom: [STK-08]
+  summary: SYS-ARC-04 Show requirement IDs on screen when switched on
+  description: |
+    Derived from: STK-08
+    When the presenter switches on the requirement-ID overlay, the system shall show next to each element the ID of the requirement it fulfils. The overlay shall be off by default.
+    Acceptance criteria:
+    - The overlay is off after loading the app.
+    - Switched on, the recall badge shows SYS-REC-03 and the shipping banner shows SYS-HEAT-03.
+
+- id: SYS-ARC-05
+  feature: sysarch
+  type: Functional
+  derivedFrom: [STK-08]
+  summary: SYS-ARC-05 Reset demo data to a known baseline
+  description: |
+    Derived from: STK-08
+    The system shall let the presenter reset all demo data (products, batches, recalls, forecasts, carts, orders) to the same known baseline.
+    Acceptance criteria:
+    - After a reset, the catalog, recalls and forecast match the baseline.

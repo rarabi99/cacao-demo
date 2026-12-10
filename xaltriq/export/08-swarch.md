@@ -64,4 +64,111 @@ flowchart LR
 
 **Traceability in code.** The function that enforces a software requirement carries a comment `// Implements: SW-…`; every test name starts with the requirement ID it verifies.
 
-## Requirements (0)
+## Requirements (7)
+
+---
+
+### SW-ARC-01 All rules run in the API
+
+Summary: SW-ARC-01 All rules run in the API
+Description:
+
+Derived from: SYS-ARC-01
+SWA-CATALOG-API and SWA-ORDER-SVC shall call AllergenRule, HeatRule, RecallRule and OriginRule before every response that lists products or accepts an order; the web app shall contain no rule logic.
+Acceptance criteria:
+- API tests that bypass the UI are refused for each rule violation.
+
+Type: Non-functional
+Status: Draft
+
+---
+
+### SW-ARC-02 Adapter interfaces with simulated implementations
+
+Summary: SW-ARC-02 Adapter interfaces with simulated implementations
+Description:
+
+Derived from: SYS-ARC-02
+SWA-WEATHER-ADAPTER and SWA-ORIGIN-ADAPTER shall be interfaces; the deployed service shall use simulated implementations backed by the database and shall make no outbound network calls.
+Acceptance criteria:
+- The test suite passes with outbound network access disabled.
+
+Type: Non-functional
+Status: Draft
+
+---
+
+### SW-ARC-03 Presenter endpoints require the passcode
+
+Summary: SW-ARC-03 Presenter endpoints require the passcode
+Description:
+
+Derived from: SYS-ARC-03
+SWA-PRESENTER-API shall refuse every request without a valid presenter token (status 401); the token is issued only for the configured demo passcode.
+Acceptance criteria:
+- Recall request without token → 401; with token → 200.
+- Wrong passcode → no token.
+
+Type: Non-functional
+Status: Draft
+
+---
+
+### SW-ARC-04 Requirement-ID overlay from one ID map
+
+Summary: SW-ARC-04 Requirement-ID overlay from one ID map
+Description:
+
+Derived from: SYS-ARC-04
+SWA-ID-OVERLAY shall keep the mapping of UI elements to requirement IDs in one module and, when switched on, render an ID chip beside each mapped element. The overlay state shall default to off.
+Acceptance criteria:
+- On load no chips are rendered; after switching on, chips appear on every mapped element.
+
+Type: Functional
+Status: Draft
+
+---
+
+### SW-ARC-05 Overlay IDs exist in the requirement set
+
+Summary: SW-ARC-05 Overlay IDs exist in the requirement set
+Description:
+
+Derived from: SYS-ARC-04
+The build shall check that every ID in the overlay map exists in the CocoaTrace requirement source, and shall fail otherwise.
+Acceptance criteria:
+- An unknown ID in the map fails the test suite, naming the ID.
+
+Type: Non-functional
+Status: Draft
+
+---
+
+### SW-ARC-06 Presenter controls for forecast and recalls
+
+Summary: SW-ARC-06 Presenter controls for forecast and recalls
+Description:
+
+Derived from: SYS-ARC-02, SYS-ARC-03
+SWA-UI-PRESENTER shall let an authorised presenter set the forecast temperature (10–40 °C) per destination and recall or un-recall any batch, via SWA-PRESENTER-API.
+Acceptance criteria:
+- Setting 35 °C makes the next shipping quote blocked.
+- Recalling a batch makes its product show as recalled.
+
+Type: Functional
+Status: Draft
+
+---
+
+### SW-ARC-07 Reset endpoint restores the seed data
+
+Summary: SW-ARC-07 Reset endpoint restores the seed data
+Description:
+
+Derived from: SYS-ARC-05
+SWA-PRESENTER-API shall provide POST /api/presenter/reset that restores SWA-DB to the seed baseline (products, batches, recall B-2207, forecast 34 °C for Seville, empty carts and orders).
+Acceptance criteria:
+- After reset, GET /api/products equals the seed snapshot.
+
+Type: Functional
+Status: Draft

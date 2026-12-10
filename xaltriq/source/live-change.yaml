@@ -1,0 +1,24 @@
+# Held back for the live demo: enter these in Xaltriq only during the "regulator" moment.
+- id: SYS-ORI-04
+  feature: ori
+  type: Functional
+  derivedFrom: [STK-07]
+  summary: SYS-ORI-04 Show cocoa origin share for blended bars
+  description: |
+    Derived from: STK-07
+    For bars made from cocoa of more than one country, the system shall show on the product page the share of cocoa from each country, in percent, adding up to 100 %.
+    Acceptance criteria:
+    - The House blend 70% shows "Ghana 60 % · Ecuador 40 %".
+    - Single-origin bars show no share bar.
+
+- id: SW-ORI-05
+  feature: ori
+  type: Functional
+  derivedFrom: [SYS-ORI-04]
+  summary: SW-ORI-05 Origin share bar on the product page
+  description: |
+    Derived from: SYS-ORI-04
+    SWA-CATALOG-API shall return originShare [{country, percent}] for blended products, and SWA-UI-PRODUCT shall render a proportional bar with country labels when the regulator rule is switched on in the presenter panel.
+    Acceptance criteria:
+    - originShare percentages sum to 100.
+    - With the regulator rule on, the blend shows the bar; with it off, the bar is absent.

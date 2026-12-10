@@ -1,0 +1,55 @@
+- id: STK-01
+  feature: vision
+  type: Functional
+  summary: STK-01 Shoppers with allergies see allergens before buying
+  description: |
+    As a shopper with a food allergy, I need to see which allergens a chocolate bar contains, or may contain, before I buy it, so that I never receive a product that could harm me.
+
+- id: STK-02
+  feature: vision
+  type: Functional
+  summary: STK-02 Shoppers can find bars that are safe for them
+  description: |
+    As a shopper with dietary restrictions, I want to hide bars that contain the allergens I avoid, so that I only browse products that are safe for me.
+
+- id: STK-03
+  feature: vision
+  type: Functional
+  summary: STK-03 Quality manager can stop an unsafe product immediately
+  description: |
+    As a quality manager, when a production batch is found to be unsafe, I need to stop it from being sold or shipped immediately, everywhere, so that no customer receives it.
+
+- id: STK-04
+  feature: vision
+  type: Functional
+  summary: STK-04 Chocolate is never delivered melted
+  description: |
+    As the shop owner, I must not ship chocolate into heat that would melt it, and as a shopper I want to know the delivery condition and any extra cost before I pay.
+
+- id: STK-05
+  feature: vision
+  type: Functional
+  summary: STK-05 Shoppers can browse and buy easily on a tablet
+  description: |
+    As a shopper, I want to browse chocolate, add bars to my cart and check out comfortably on a tablet using touch, without creating an account.
+
+- id: STK-06
+  feature: vision
+  type: Functional
+  summary: STK-06 Regulator gets proof of deforestation-free cocoa
+  description: |
+    As a regulator, I need evidence that every product offered for sale is made from cocoa that was verified as not grown on deforested land, so that the shop complies with deforestation regulation.
+
+- id: STK-07
+  feature: vision
+  type: Functional
+  summary: STK-07 Shoppers see where their cocoa came from
+  description: |
+    As a conscious shopper, I want to see the journey of my chocolate from the cocoa farm to my box, so that I can choose products I trust.
+
+- id: STK-08
+  feature: vision
+  type: Functional
+  summary: STK-08 Presenter can show traceability and control demo conditions
+  description: |
+    As a presenter demonstrating CocoaTrace, I need to show which requirement each part of the app fulfils and to control conditions (weather, recalls, regulator rules, demo data) reliably and without internet dependencies, so that the demonstration is clear and repeatable.
