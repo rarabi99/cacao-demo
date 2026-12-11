@@ -1,0 +1,341 @@
+# Software test cases (API, rules and screen components). Each entry matches one automated test by its exact name.
+# API tests run against an in-memory database reset to the demo baseline; screen tests render the component with the API mocked.
+
+# ---------- Shop core ----------
+- test: '[SW-SHOP-01] lists sellable products with every field'
+  given: the demo baseline
+  when: GET /api/products is called
+  then: gh, hz, ec and bl are returned in that order, each with name, priceCents, contains, mayContain, batch, recalled and a five-step origin journey with its verification date
+- test: '[SW-SHOP-01] unknown product is 404'
+  given: the demo baseline
+  when: GET /api/products/nope is called
+  then: the response is 404
+- test: '[SW-SHOP-02] card shows name and EUR price and links to the product page'
+  given: the catalog screen with Ghana 72% dark priced at 590 cents
+  when: the catalog renders
+  then: 'the card shows "€5.90" and links to #/p/gh'
+- test: '[SW-SHOP-03] add, change and remove items with recalculated total'
+  given: an empty cart for session s1
+  when: 2 × gh and 1 × hz are added, gh is changed to 1 and hz is removed
+  then: the totals returned are 1180, 1870, 1280 and finally 590 cents with only gh left
+- test: '[SW-SHOP-03] unknown session returns an empty cart'
+  given: a session id that was never used
+  when: GET /api/cart/never-seen is called
+  then: 200 with no items, no removed notices and total 0
+- test: '[SW-SHOP-03] invalid quantities and session ids are refused with 400'
+  given: the demo baseline
+  when: quantities 0, -1, 1.5, 21, "2" and null are sent, 21 of one bar is reached in two steps, a 65-character session id is used and the unverified md is added
+  then: every invalid request is refused with 400 INVALID_REQUEST, and adding md returns 404
+- test: '[SW-SHOP-03] add to cart sends the product to the session cart'
+  given: the product page of Ghana 72% dark with the API mocked
+  when: Add to cart is tapped
+  then: the cart API is called with session s1, product gh and quantity 1 and "Added to cart" is shown
+- test: '[SW-SHOP-04] valid order is recorded with an order number and simulated payment'
+  given: a cart with 2 × gh
+  when: an order to Berlin is placed with soy acknowledged
+  then: 201 with order number CT-nnnnn and total 1180; the stored payment reference starts with SIM-; the cart is empty
+- test: '[SW-SHOP-04] card data fields are refused'
+  given: a cart with gh
+  when: an order includes any of cardNumber, cvv, card, pan or expiry
+  then: each order is refused with 400 INVALID_REQUEST
+- test: '[SW-SHOP-04] empty cart or malformed body is refused'
+  given: an empty cart, then a cart with gh
+  when: orders are placed with an empty cart, without allergenAck and with an unknown destination
+  then: each order is refused with 400
+
+# ---------- Allergen safety ----------
+- test: '[SW-ALG-01] exclude=milk omits products that contain or may contain milk'
+  priority: high
+  given: the demo baseline
+  when: GET /api/products?exclude=milk and ?exclude=nuts,soy are called
+  then: exclude=milk returns only gh; exclude=nuts,soy returns only ec
+- test: '[SW-ALG-01] allergen chips set the exclude list; no match shows how to clear the filter'
+  priority: high
+  given: the catalog screen with the API mocked
+  when: No milk and No soy are tapped, then Clear filter
+  then: the API is called with [milk], then [milk, soy]; "No bars match" and Clear filter are shown; clearing calls the API with [] and shows bars again
+- test: '[SW-ALG-02] allergen panel is visible on load and has no interactive control'
+  priority: high
+  given: the product page of Hazelnut milk 45%
+  when: the page renders
+  then: the Allergens panel is visible with "Contains milk, nuts" and "May contain soy" and contains no button, link, input or collapsible element
+- test: '[SW-ALG-03] refuses declared allergens without acknowledgement'
+  priority: high
+  given: items containing milk and nuts
+  when: the allergen rule is checked with no, partial and full acknowledgement, and for items with no allergens
+  then: no or partial acknowledgement is refused with ALLERGEN_ACK_REQUIRED naming "milk, nuts"; full acknowledgement and allergen-free items pass
+- test: '[SW-ALG-03] order with allergens and no acknowledgement is refused'
+  priority: high
+  given: a cart with Hazelnut milk 45%
+  when: an order is placed with an empty allergenAck
+  then: 409 with reason ALLERGEN_ACK_REQUIRED and detail "milk, nuts"
+- test: '[SW-ALG-03] pay stays disabled until every declared allergen is acknowledged'
+  priority: high
+  given: the checkout screen with Hazelnut milk 45% in the cart
+  when: milk is ticked, then nuts, then Pay is tapped
+  then: Pay stays disabled after milk alone, is enabled after nuts, the order is sent with [milk, nuts] and the order number is shown
+- test: '[SW-ALG-04] contains [milk, nuts] + mayContain [soy] gives three badges, one marked "may"'
+  priority: high
+  given: the catalog with Hazelnut milk 45% (contains milk, nuts; may contain soy)
+  when: the card renders
+  then: 'three badges read milk, nuts and "may: soy", and exactly one is marked as may-contain'
+- test: '[SW-ALG-04] checkout lines show allergen badges'
+  priority: high
+  given: the checkout screen with Hazelnut milk 45% in the cart
+  when: the cart line renders
+  then: 'the line shows badges milk, nuts and "may: soy"'
+
+# ---------- Heat-safe shipping ----------
+- test: '[SW-HEAT-01] classifies forecast temperature at 25 and 32 °C'
+  given: the heat rule
+  when: 25, 25.1, 32, 32.1 and -3 °C are classified
+  then: 25 → standard, 25.1 → insulated, 32 → insulated, 32.1 → blocked, -3 → standard
+- test: '[SW-HEAT-01] unknown destination is refused with 400'
+  given: the demo baseline
+  when: a shipping quote for Atlantis is requested
+  then: the response is 400
+- test: '[SW-HEAT-02] Seville at 34 °C is blocked with alternatives'
+  priority: high
+  given: the demo baseline (Seville 34 °C)
+  when: a shipping quote for Seville is requested
+  then: condition blocked, 34 °C, surcharge 0 and alternatives other-date and pickup
+- test: '[SW-HEAT-02] delivery above 32 °C is refused; store pickup is accepted'
+  priority: high
+  given: a cart with gh and Seville at 34 °C
+  when: a delivery order and then a pickup order are placed
+  then: the delivery order is refused with 409 HEAT_BLOCKED; the pickup order is accepted with total 590
+- test: '[SW-HEAT-02] blocked destination disables delivery and offers store pickup'
+  priority: high
+  given: the checkout screen with gh in the cart and soy acknowledged
+  when: Seville is chosen, then store pickup is ticked
+  then: the banner says "Too hot to ship", Pay is disabled for delivery and enabled after choosing pickup
+- test: '[SW-HEAT-03] Lisbon at 29 °C is insulated with a 350 cent surcharge'
+  given: the demo baseline (Lisbon 29 °C)
+  when: a shipping quote for Lisbon is requested
+  then: condition insulated, 29 °C, surcharge 350 cents, no alternatives
+- test: '[SW-HEAT-03] insulated destination adds 350 cents to the total'
+  given: a cart with 2 × gh
+  when: an order to Lisbon is placed
+  then: 201 with total 1530 cents
+- test: '[SW-HEAT-04] banner shows condition, temperature and surcharge above the pay button'
+  given: the checkout screen with 2 × gh and Lisbon at 30 °C
+  when: Lisbon is chosen
+  then: the banner reads Insulated packaging, 30 °C, +€3.50, appears before the Pay button, and Pay shows €15.30
+
+# ---------- Batch recall ----------
+- test: '[SW-REC-01] recalled product exposes recalled status and batch'
+  priority: high
+  given: the demo baseline (B-2207 recalled)
+  when: GET /api/products/ec is called
+  then: recalled is true and batch is B-2207
+- test: '[SW-REC-01] recalled product shows "Recalled · B-2207"'
+  priority: high
+  given: the catalog with Ecuador 85% intense recalled
+  when: the catalog renders
+  then: the card shows "Recalled · B-2207"
+- test: '[SW-REC-01] recalled product shows the badge and no add-to-cart button'
+  priority: high
+  given: the product page of Ecuador 85% intense (recalled)
+  when: the page renders
+  then: '"Recalled · B-2207" is shown and there is no Add to cart button'
+- test: '[SW-REC-02] refuses items from a recalled batch, naming the batch'
+  priority: high
+  given: items from batches B-2231 (not recalled) and B-2207 (recalled)
+  when: the recall rule is checked
+  then: refused with RECALLED_BATCH and detail B-2207; items from B-2231 alone pass
+- test: '[SW-REC-02] adding an item from a recalled batch is refused'
+  priority: high
+  given: the demo baseline
+  when: Ecuador 85% intense is added to a cart
+  then: 409 with reason RECALLED_BATCH and detail B-2207
+- test: '[SW-REC-02] batch recalled between add-to-cart and pay is refused at payment'
+  priority: high
+  given: a cart with House blend 70%
+  when: batch B-2250 is recalled and then the order is placed
+  then: 409 RECALLED_BATCH with detail B-2250 and no order is stored
+- test: '[SW-REC-02] refusal at payment is explained and the cart refreshed'
+  priority: high
+  given: the checkout screen where the order API refuses with RECALLED_BATCH B-2231
+  when: soy is ticked and Pay is tapped
+  then: an alert says batch B-2231 was recalled and the cart is fetched again
+- test: '[SW-REC-03] recalled cart items are removed with a notice and excluded from the total'
+  priority: high
+  given: a cart with Hazelnut milk 45% and House blend 70%
+  when: B-2250 is recalled and the cart is read
+  then: only hz remains, total 690, and a removed notice names House blend 70% with RECALLED_BATCH B-2250
+- test: '[SW-REC-03] the removed notice is reported on every read, not only the first'
+  priority: high
+  given: a cart with hz and bl, and B-2250 recalled
+  when: the cart is read twice and then the order is placed
+  then: the second read still reports the removed notice with total 690; the order succeeds with 690; afterwards no notice remains
+- test: '[SW-REC-03] removed recalled item shows a notice on the line'
+  priority: high
+  given: the checkout screen whose cart reports House blend 70% removed for B-2250
+  when: the checkout renders
+  then: '"House blend 70% was removed: batch B-2250 was recalled" is shown'
+- test: '[SW-REC-04] a recall shows on the very next request'
+  priority: high
+  given: the demo baseline
+  when: B-2231 is recalled in the database and GET /api/products/gh is called right after
+  then: gh is reported as recalled
+- test: '[SW-REC-04] catalog refreshes every 3 seconds'
+  priority: high
+  given: the catalog screen with fake timers
+  when: 3 seconds pass after the first load
+  then: the product list is requested once more
+
+# ---------- Origin compliance ----------
+- test: '[SW-ORI-01] needs every origin batch verified'
+  priority: high
+  given: origin batch lists with one unverified, all verified, and none
+  when: the origin rule is checked
+  then: one unverified or none is refused with ORIGIN_UNVERIFIED; all verified passes
+- test: '[SW-ORI-02] unverified product is absent from the catalog and its detail is 404'
+  priority: high
+  given: the demo baseline (md unverified)
+  when: the catalog and GET /api/products/md are requested
+  then: md is not listed and its detail returns 404
+- test: '[SW-ORI-03] origin journey shows the five steps in order'
+  given: the product page of Ghana 72% dark
+  when: the page renders
+  then: the Origin journey list reads Kuapa Kokoo co-op, Ghana; Fermentation, Kumasi; Factory, Zurich; Batch B-2231; Your box
+- test: '[SW-ORI-04] verification 2026-11-02 shows "verified 2 Nov 2026"'
+  given: the product page of a bar verified on 2026-11-02
+  when: the page renders
+  then: '"Deforestation-free, verified 2 Nov 2026" is shown'
+- test: '[SW-ORI-05] blends return originShare summing to 100; single-origin bars do not'
+  given: the demo baseline
+  when: GET /api/products/bl and /api/products/gh are called
+  then: bl has originShare Ghana 60 and Ecuador 40, summing to 100; gh has no originShare
+- test: '[SW-ORI-05] regulator rule can be switched on and is public in settings'
+  given: the demo baseline (regulator rule off)
+  when: the presenter switches the regulator rule on
+  then: GET /api/settings changes from regulatorRule false to true
+- test: '[SW-ORI-05] blend shows the origin share bar only when the regulator rule is on'
+  given: the product page of House blend 70% with the regulator rule on
+  when: the page renders
+  then: a share bar labelled "Cocoa origin share Ghana 60%, Ecuador 40%" shows "Ghana 60%"
+- test: '[SW-ORI-05] with the regulator rule off the share bar is absent'
+  given: the product page of House blend 70% with the regulator rule off
+  when: the page renders
+  then: no origin share bar is shown
+- test: '[SW-ORI-05] single-origin bars never show the share bar'
+  given: the product page of Ghana 72% dark with the regulator rule on
+  when: the page renders
+  then: no origin share bar is shown
+
+# ---------- Software architecture ----------
+- test: '[SW-ARC-01] health endpoint responds'
+  priority: low
+  given: a running service
+  when: GET /api/health is called
+  then: 200 with ok true
+- test: '[SW-ARC-01] one service serves the built web app and the API'
+  given: a service started with a built web app folder
+  when: / , /api/health and /api/nope are requested
+  then: / returns the app with a nosniff header, health returns ok, and the unknown API path returns 404
+- test: '[SW-ARC-01] origin verification revoked after add-to-cart is refused at payment'
+  priority: high
+  given: a cart with gh
+  when: the origin batch OB-GH-31 loses its verification and the order is placed
+  then: 409 ORIGIN_UNVERIFIED
+- test: '[SW-ARC-02] simulated weather reads the forecast from the database'
+  given: the demo baseline
+  when: the simulated weather service is asked for Seville and Atlantis
+  then: Seville returns 34; Atlantis returns nothing
+- test: '[SW-ARC-02] simulated origin registry reads verification per origin batch'
+  given: the demo baseline
+  when: the simulated origin registry is asked for B-2260 and B-2250
+  then: B-2260 has one unverified Madagascar record; B-2250 has verified Ghana 60 and Ecuador 40
+- test: '[SW-ARC-02] no outbound network is possible during tests'
+  given: the test setup that blocks network access
+  when: a request to an outside address is attempted
+  then: it fails with "Outbound network call attempted"
+- test: '[SW-ARC-03] presenter endpoints refuse requests without a valid token'
+  priority: high
+  given: the demo baseline
+  when: recall, state and reset are called without a token or with a wrong one, then recall with a valid token
+  then: all calls without a valid token return 401; the call with a valid token returns 200
+- test: '[SW-ARC-03] wrong passcode issues no token'
+  priority: high
+  given: the demo baseline
+  when: login is attempted with a wrong passcode
+  then: 401 and no token
+- test: '[SW-ARC-03] token from a previous service instance is refused'
+  priority: high
+  given: a token issued by one service instance
+  when: it is used on a restarted instance
+  then: 401
+- test: '[SW-ARC-03] configured passcode replaces the development default'
+  priority: high
+  given: a service configured with passcode secret-1
+  when: login is tried with the development default and with secret-1
+  then: the default gets no token; secret-1 gets a 64-character token
+- test: '[SW-ARC-03] panel asks for the passcode and shows an error for a wrong one'
+  priority: high
+  given: the presenter screen with login refused
+  when: a wrong passcode is entered and Unlock is tapped
+  then: '"Wrong passcode" is shown and the panel stays locked'
+- test: '[SW-ARC-03] an expired token returns the panel to the passcode screen'
+  priority: high
+  given: a stored presenter token that the API now refuses with 401
+  when: the presenter screen loads
+  then: the passcode field is shown and the stored token is removed
+- test: '[SW-ARC-04] overlay is off by default: no chips are rendered'
+  given: the catalog inside the overlay provider with default settings
+  when: the catalog renders
+  then: no requirement-ID chips are present
+- test: '[SW-ARC-04] switched on, chips appear on mapped elements'
+  given: the catalog with the overlay switched on
+  when: the catalog renders
+  then: the Ecuador card shows SYS-REC-03, SW-REC-01, SYS-SHOP-01 and SW-SHOP-02; the allergen filter shows SYS-ALG-02 and SW-ALG-01
+- test: '[SW-ARC-04] heat banner carries its shipping requirement IDs'
+  given: the checkout with the overlay switched on
+  when: the shipping banner renders
+  then: its chips include SYS-HEAT-03 and SW-HEAT-04
+- test: '[SW-ARC-04] presenter switches the requirement-ID overlay on'
+  given: the unlocked presenter panel with the overlay off
+  when: the Requirement-ID overlay switch is tapped
+  then: the overlay state becomes on
+- test: '[SW-ARC-05] every ID in the overlay map exists in the requirement source'
+  given: the overlay ID map and the requirement source files
+  when: every ID in the map is looked up
+  then: no unknown ID is found, and an injected unknown ID is reported by name
+- test: '[SW-ARC-06] setting 35 °C makes the next quote blocked; recall shows on the product'
+  given: an authorised presenter
+  when: Berlin is set to 35 °C, then B-2231 is recalled and released
+  then: the next Berlin quote is blocked; gh shows recalled, then not recalled
+- test: '[SW-ARC-06] forecast outside 10–40 °C, unknown destination or batch is refused'
+  given: an authorised presenter
+  when: forecasts of 9, 41 and "30" °C, an unknown destination, an unknown batch and a non-boolean recall are sent
+  then: invalid forecasts and the non-boolean recall return 400; the unknown batch returns 404
+- test: '[SW-ARC-06] presenter state lists batches and forecasts'
+  given: an authorised presenter
+  when: the presenter state is requested
+  then: forecasts Berlin 18, Lisbon 29, Seville 34; B-2207 recalled; regulator rule off
+- test: '[SW-ARC-06] presenter sets a forecast and recalls a batch through the API'
+  given: the unlocked presenter panel with the API mocked
+  when: the Seville slider is set to 30 and the B-2231 and B-2207 switches are tapped
+  then: the API receives forecast Seville 30, recall B-2231 true and recall B-2207 false
+- test: '[SW-ARC-07] seed contains exactly the five demo products'
+  priority: low
+  given: a freshly reset database
+  when: the products are listed
+  then: exactly gh, hz, ec, bl and md
+- test: '[SW-ARC-07] reset restores seed baseline'
+  given: a database with B-2207 released, Seville at 12 °C and a cart item
+  when: the database is reset
+  then: B-2207 is recalled, Seville is 34 °C and there are no carts or cart items
+- test: '[SW-ARC-07] seed forecasts and unverified origin match the baseline'
+  priority: low
+  given: a freshly reset database
+  when: forecasts and md's origin are read
+  then: Berlin 18, Lisbon 29, Seville 34; md's origin batch is unverified
+- test: '[SW-ARC-07] reset endpoint restores the seed baseline; token stays valid'
+  given: an authorised presenter after a recall, a forecast change and a cart item
+  when: POST /api/presenter/reset is called
+  then: products equal the seed snapshot, Seville quotes 34 °C, the cart is empty and the token still works
+- test: '[SW-ARC-07] reset and regulator controls call the API'
+  given: the unlocked presenter panel with the API mocked
+  when: the regulator switch and Reset demo data are tapped
+  then: the API receives regulator on and a reset with the presenter token

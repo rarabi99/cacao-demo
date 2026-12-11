@@ -1,0 +1,274 @@
+# System test cases (tablet). Each entry matches one automated iPad test by its exact name.
+# The steps can also be run by hand on the tablet; "Reset" = presenter panel (⚙) → Reset demo data.
+
+- test: '[SYS-SHOP-01] catalog shows the bars with name and price'
+  priority: medium
+  objective: Verify SYS-SHOP-01 — the catalog shows every sellable bar with its name and price in euros.
+  steps:
+    - do: Reset the demo data and open the shop home page on the tablet
+      pass: The catalog grid is shown
+      fail: The catalog does not load or shows an error
+    - do: Count the bar cards and read each name and price
+      pass: Four cards are shown, including "Ghana 72% dark €5.90" and "House blend 70% €6.20"
+      fail: A card is missing, extra, or shows a wrong or unformatted price
+
+- test: '[SYS-SHOP-02] shopper adds, changes and removes cart items'
+  priority: medium
+  objective: Verify SYS-SHOP-02 — the shopper can add, change and remove cart items and always sees the right total.
+  steps:
+    - do: Reset, open Ghana 72% dark, tap Add to cart twice; open Hazelnut milk 45%, tap Add to cart once
+      pass: Each tap shows "Added to cart" and the header shows Cart 3
+      fail: An add is not confirmed or the count is wrong
+    - do: Open the cart
+      pass: The Pay button shows €18.70
+      fail: Any other total
+    - do: Tap − on Ghana 72% dark
+      pass: The Pay button shows €12.80
+      fail: The total does not update
+    - do: Tap ✕ on Hazelnut milk 45%
+      pass: One line remains and the Pay button shows €5.90
+      fail: The line remains or the total is wrong
+
+- test: '[SYS-SHOP-03] checkout with simulated payment returns an order number'
+  priority: high
+  objective: Verify SYS-SHOP-03 — checkout completes with a simulated payment, collects no card data and returns an order number.
+  steps:
+    - do: Reset, add Ghana 72% dark to the cart and open the cart
+      pass: The checkout shows "Simulated payment — no card details are collected" and has no card fields
+      fail: Any card number, expiry or CVV field is shown
+    - do: Tick "This order contains soy" and tap Pay
+      pass: '"Order CT-nnnnn is confirmed" is shown with the total'
+      fail: No confirmation, or an error is shown
+
+- test: '[SYS-SHOP-04] [SW-SHOP-05] every screen fits the tablet with 44 px touch targets'
+  priority: medium
+  objective: Verify SYS-SHOP-04 and SW-SHOP-05 — every screen fits the tablet in landscape and portrait, with touch targets of at least 44 × 44 px.
+  steps:
+    - do: In landscape, open the catalog, a product page, the cart (also with Seville selected) and the presenter panel
+      pass: No screen scrolls sideways; every button, link, tick box and dropdown is comfortable to tap
+      fail: A screen scrolls sideways or a control is smaller than 44 × 44 px
+    - do: Repeat in portrait
+      pass: Same result in portrait
+      fail: A screen scrolls sideways or a control is too small in portrait
+
+- test: '[SYS-ALG-01] declared allergens are always shown on card, product page and checkout'
+  priority: high
+  objective: Verify SYS-ALG-01 — declared allergens are always visible on the card, the product page and the checkout line.
+  steps:
+    - do: Reset and look at the Hazelnut milk 45% card
+      pass: 'Badges read milk, nuts and "may: soy"'
+      fail: A badge is missing or the may-contain badge is not distinct
+    - do: Open the product page
+      pass: The Allergens panel shows "Contains milk, nuts" and "May contain soy" and has no control to close or hide it
+      fail: The panel is missing, incomplete or can be collapsed
+    - do: Add the bar and open the cart
+      pass: The cart line shows the same three badges
+      fail: Badges are missing on the cart line
+
+- test: '[SYS-ALG-02] shopper filters out bars by allergen'
+  priority: high
+  objective: Verify SYS-ALG-02 — the shopper can leave out bars by allergen, including bars that may contain it.
+  steps:
+    - do: Reset and tap "No milk"
+      pass: Only Ghana 72% dark remains
+      fail: A bar that contains or may contain milk is still shown
+    - do: Also tap "No soy"
+      pass: '"No bars match this filter." is shown with a Clear filter button'
+      fail: An empty grid without guidance, or a soy bar is shown
+    - do: Tap Clear filter
+      pass: All four bars are shown again
+      fail: The filter does not clear
+
+- test: '[SYS-ALG-03] checkout requires acknowledgement of every declared allergen'
+  priority: high
+  objective: Verify SYS-ALG-03 — payment is possible only after every declared allergen in the order is acknowledged.
+  steps:
+    - do: Reset, add Hazelnut milk 45% and open the cart
+      pass: Pay is disabled and tick boxes ask to confirm milk and nuts
+      fail: Pay is enabled before acknowledgement
+    - do: Tick milk only
+      pass: Pay stays disabled
+      fail: Pay becomes enabled with one allergen unacknowledged
+    - do: Tick nuts and tap Pay
+      pass: The order is confirmed with an order number
+      fail: Pay stays disabled or the order is refused
+
+- test: '[SYS-HEAT-01] above 25 °C the order ships insulated for €3.50 more'
+  priority: medium
+  objective: Verify SYS-HEAT-01 — above 25 °C the order ships in insulated packaging for €3.50 more.
+  steps:
+    - do: Reset, add Ghana 72% dark twice, open the cart and choose Deliver to Lisbon (forecast 29 °C)
+      pass: 'The banner reads "Insulated packaging · forecast 29 °C · +€3.50"'
+      fail: No banner, a different condition, or a different surcharge
+    - do: Tick soy and check the Pay button, then pay
+      pass: Pay shows €15.30 and the confirmation shows Total €15.30
+      fail: The surcharge is not added to the total
+
+- test: '[SYS-HEAT-02] above 32 °C delivery is blocked and store pickup is offered'
+  priority: high
+  objective: Verify SYS-HEAT-02 — above 32 °C delivery is blocked and store pickup is offered instead.
+  steps:
+    - do: Reset, add Ghana 72% dark, open the cart and choose Deliver to Seville (forecast 34 °C)
+      pass: The banner reads "Too hot to ship · forecast 34 °C" and offers store pickup
+      fail: Delivery is offered as normal
+    - do: Tick soy
+      pass: Pay stays disabled while delivery is selected
+      fail: Pay is enabled for delivery
+    - do: Tick "Collect by store pickup instead" and pay
+      pass: The order is confirmed
+      fail: Pickup is refused
+
+- test: '[SYS-HEAT-03] shipping condition is shown before payment and follows the forecast'
+  priority: medium
+  objective: Verify SYS-HEAT-03 — the shipping condition is shown above the Pay button and follows forecast changes without reloading.
+  steps:
+    - do: Reset, add Ghana 72% dark and open the cart (Berlin, 18 °C)
+      pass: '"Standard shipping · forecast 18 °C" is shown above the Pay button'
+      fail: The banner is missing or below the Pay button
+    - do: On the presenter panel set Berlin to 30 °C; watch the cart for 5 seconds without reloading
+      pass: The banner changes to "Insulated packaging · forecast 30 °C · +€3.50" within 5 seconds
+      fail: The banner does not update within 5 seconds
+
+- test: '[SYS-REC-01] a recalled batch stops selling within 5 seconds'
+  priority: high
+  objective: Verify SYS-REC-01 — once a batch is recalled, its bars cannot be sold, and the tablet shows the recall within 5 seconds.
+  steps:
+    - do: Reset; on a second device put Ghana 72% dark in a cart; show the catalog on the tablet
+      pass: Ghana 72% dark shows Deforestation-free
+      fail: The bar is already marked recalled
+    - do: On the presenter panel recall B-2231, then immediately try to pay on the second device
+      pass: The payment is refused because batch B-2231 was recalled
+      fail: The order is accepted
+    - do: Watch the tablet catalog without reloading
+      pass: The card shows "Recalled · B-2231" within 5 seconds
+      fail: The recall shows later than 5 seconds or only after reloading
+
+- test: '[SYS-REC-02] recalled items are removed from carts with a notice'
+  priority: high
+  objective: Verify SYS-REC-02 — recalled items leave every cart with a visible notice and no longer count in the total.
+  steps:
+    - do: Reset, add Hazelnut milk 45% and House blend 70%, open the cart
+      pass: Pay shows €13.10
+      fail: Any other total
+    - do: On the presenter panel recall B-2250 and watch the cart
+      pass: 'Within 5 seconds the notice "House blend 70% was removed: batch B-2250 was recalled." appears and Pay shows €6.90'
+      fail: No notice, or the blend still counts in the total
+
+- test: '[SYS-REC-03] the product shows its recall status and cannot be added'
+  priority: high
+  objective: Verify SYS-REC-03 — a recalled product shows its recall status with the batch and cannot be added to the cart.
+  steps:
+    - do: Reset and look at the Ecuador 85% intense card
+      pass: The card shows "Recalled · B-2207"
+      fail: No recall badge
+    - do: Open the product page
+      pass: '"Recalled · B-2207" is shown and there is no Add to cart button'
+      fail: The bar can be added to the cart
+
+- test: '[SYS-ORI-01] only verified deforestation-free bars are listed'
+  priority: high
+  objective: Verify SYS-ORI-01 — only bars with verified deforestation-free origin are offered.
+  steps:
+    - do: Reset and look through the catalog
+      pass: Four bars are shown and Madagascar 68% (unverified origin) is not among them
+      fail: Madagascar 68% is listed
+    - do: Open the address /#/p/md directly
+      pass: '"This bar is not available." is shown'
+      fail: The product page of the unverified bar opens
+
+- test: '[SYS-ORI-02] product page shows the journey from farm to box'
+  priority: medium
+  objective: Verify SYS-ORI-02 — the product page shows the origin journey from farm to box in order.
+  steps:
+    - do: Open Ghana 72% dark
+      pass: 'The journey reads, in order: Kuapa Kokoo co-op, Ghana → Fermentation, Kumasi → Factory, Zurich → Batch B-2231 → Your box'
+      fail: A step is missing or out of order
+
+- test: '[SYS-ORI-03] product page shows the verification date'
+  priority: medium
+  objective: Verify SYS-ORI-03 — the product page shows when the origin was verified.
+  steps:
+    - do: Open Ghana 72% dark
+      pass: '"Deforestation-free, verified 2 Nov 2026" is shown'
+      fail: No date, or a wrong or unreadable date
+
+- test: '[SYS-ORI-04] with the regulator rule on, blends show their origin share'
+  priority: medium
+  objective: Verify SYS-ORI-04 — with the regulator rule on, blended bars show their cocoa origin share by country.
+  steps:
+    - do: Reset and open House blend 70%
+      pass: No origin share bar is shown
+      fail: The share bar shows while the rule is off
+    - do: On the presenter panel switch on the regulator rule; watch the product page
+      pass: Within 5 seconds a bar shows "Ghana 60%" and "Ecuador 40%"
+      fail: No share bar, or wrong shares
+    - do: Open Ghana 72% dark (single origin)
+      pass: No share bar is shown
+      fail: A share bar is shown for a single-origin bar
+
+- test: '[SYS-ARC-01] rules are enforced by the server, not only the screen'
+  priority: high
+  objective: Verify SYS-ARC-01 — every rule is enforced by the server even when the screen is bypassed.
+  steps:
+    - do: Using an API client, add Ecuador 85% intense (recalled) to a cart
+      pass: Refused with 409 RECALLED_BATCH
+      fail: The bar is added
+    - do: Add Hazelnut milk 45% and order without allergen acknowledgement
+      pass: Refused with ALLERGEN_ACK_REQUIRED
+      fail: The order is accepted
+    - do: Order with acknowledgement for delivery to Seville (34 °C)
+      pass: Refused with HEAT_BLOCKED
+      fail: The order is accepted
+    - do: Add Madagascar 68% (unverified) to a cart
+      pass: Refused with 404
+      fail: The bar is added
+
+- test: '[SYS-ARC-02] the shop calls no outside service while shopping'
+  priority: medium
+  objective: Verify SYS-ARC-02 — weather and origin services are simulated; a full purchase makes no request outside the CocoaTrace service.
+  steps:
+    - do: Watch network traffic (browser developer tools or proxy) while adding a bar, choosing Lisbon and paying
+      pass: The order is confirmed and every request goes to the CocoaTrace address
+      fail: Any request goes to another host
+
+- test: '[SYS-ARC-03] the presenter panel needs the passcode'
+  priority: high
+  objective: Verify SYS-ARC-03 — the presenter panel and its controls require the demo passcode.
+  steps:
+    - do: Tap ⚙, enter a wrong passcode and tap Unlock
+      pass: '"Wrong passcode" is shown and the panel stays locked'
+      fail: The panel opens
+    - do: Send a recall request to the API without a presenter token
+      pass: Refused with 401
+      fail: The batch is recalled
+    - do: Enter the correct passcode
+      pass: The presenter panel opens
+      fail: The panel stays locked
+
+- test: '[SYS-ARC-04] requirement IDs appear on screen only when switched on'
+  priority: medium
+  objective: Verify SYS-ARC-04 — requirement-ID chips are hidden by default and appear on the screens when the presenter switches them on.
+  steps:
+    - do: Open the catalog
+      pass: No requirement-ID chips are visible
+      fail: Chips are visible by default
+    - do: On the presenter panel switch on Requirement-ID overlay, then open the catalog
+      pass: The Ecuador 85% card shows chips including SYS-REC-03
+      fail: No chips appear
+    - do: Switch the overlay off and open the catalog
+      pass: No chips are visible
+      fail: Chips remain
+
+- test: '[SYS-ARC-05] reset restores the demo baseline'
+  priority: medium
+  objective: Verify SYS-ARC-05 — Reset demo data restores the baseline (B-2207 recalled, Seville 34 °C, empty carts).
+  steps:
+    - do: Release B-2207 on the presenter panel and add Ghana 72% dark to the cart
+      pass: Changes are accepted
+      fail: A change is refused
+    - do: Tap Reset demo data
+      pass: '"Demo data reset" is shown; Recall B-2207 is on and Seville shows 34 °C'
+      fail: Any value differs from the baseline
+    - do: Open the cart
+      pass: '"Your cart is empty." is shown'
+      fail: The cart still has items

@@ -14,6 +14,10 @@ CocoaTrace is a tablet-first chocolate shop that traces every bar from farm to b
 | `xaltriq/export/` | Paste-ready Markdown per feature, CSV, trace matrix |
 | `xaltriq/excel/` | Excel import files, one per feature |
 | `xaltriq/trace-view/` | Interactive traceability explorer |
+| `xaltriq/source/tests-*.yaml` | Test case steps, one entry per automated test |
+| `xaltriq/excel/tests/` | Test plans, test cases, steps, v1.0 test cycle and release for Xaltriq |
+| `xaltriq/test-environment.md` | Test environment guide (demo data, presenter controls, API) |
+| `api/`, `web/`, `e2e/` | Web app: Express API, React tablet app, iPad system tests |
 | `tools/` | Trace checker, exporters, Excel and explorer generators |
 
 ## Rules the app enforces
@@ -32,12 +36,14 @@ npm --prefix tools install
 node tools/cli.mjs check     # trace rules: no broken or missing links
 node tools/cli.mjs export    # paste-ready files in xaltriq/export
 node tools/cli.mjs view      # rebuild xaltriq/trace-view/index.html
+node tools/cli.mjs tests     # test cases + cycle data from the JUnit results
+python tools/make_test_xlsx.py xaltriq/export/tests.json xaltriq/excel/tests
 npm --prefix tools test
 ```
 
 ## Status
 
 - Phase 1 — Xaltriq content: done
-- Phase 2 — Web app (React tablet UI, Express API, SQLite): next
-- Phase 3 — Test plans, cycles and releases in Xaltriq
+- Phase 2 — Web app (React tablet UI, Express API, SQLite): done
+- Phase 3 — Test plans, cycles and releases in Xaltriq: import files ready
 - Phase 4 — SBOM / dependency security scan in Xaltriq

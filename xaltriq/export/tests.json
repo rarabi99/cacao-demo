@@ -1,0 +1,4160 @@
+{
+ "plans": [
+  {
+   "id": "TP-SHOP-SYS",
+   "feature": "shop",
+   "level": "SYS",
+   "target": "Shop core",
+   "title": "System tests — Shop core"
+  },
+  {
+   "id": "TP-SHOP-SW",
+   "feature": "shop",
+   "level": "SW",
+   "target": "Shop core",
+   "title": "Software tests — Shop core"
+  },
+  {
+   "id": "TP-ALG-SYS",
+   "feature": "alg",
+   "level": "SYS",
+   "target": "Allergen safety",
+   "title": "System tests — Allergen safety"
+  },
+  {
+   "id": "TP-ALG-SW",
+   "feature": "alg",
+   "level": "SW",
+   "target": "Allergen safety",
+   "title": "Software tests — Allergen safety"
+  },
+  {
+   "id": "TP-HEAT-SYS",
+   "feature": "heat",
+   "level": "SYS",
+   "target": "Heat-safe shipping",
+   "title": "System tests — Heat-safe shipping"
+  },
+  {
+   "id": "TP-HEAT-SW",
+   "feature": "heat",
+   "level": "SW",
+   "target": "Heat-safe shipping",
+   "title": "Software tests — Heat-safe shipping"
+  },
+  {
+   "id": "TP-REC-SYS",
+   "feature": "rec",
+   "level": "SYS",
+   "target": "Batch recall",
+   "title": "System tests — Batch recall"
+  },
+  {
+   "id": "TP-REC-SW",
+   "feature": "rec",
+   "level": "SW",
+   "target": "Batch recall",
+   "title": "Software tests — Batch recall"
+  },
+  {
+   "id": "TP-ORI-SYS",
+   "feature": "ori",
+   "level": "SYS",
+   "target": "Origin compliance",
+   "title": "System tests — Origin compliance"
+  },
+  {
+   "id": "TP-ORI-SW",
+   "feature": "ori",
+   "level": "SW",
+   "target": "Origin compliance",
+   "title": "Software tests — Origin compliance"
+  },
+  {
+   "id": "TP-SYSARCH-SYS",
+   "feature": "sysarch",
+   "level": "SYS",
+   "target": "System architecture",
+   "title": "System tests — System architecture"
+  },
+  {
+   "id": "TP-SWARCH-SW",
+   "feature": "swarch",
+   "level": "SW",
+   "target": "Software architecture",
+   "title": "Software tests — Software architecture"
+  }
+ ],
+ "cases": [
+  {
+   "plan": "TP-SHOP-SYS",
+   "mainReq": "SYS-SHOP-01",
+   "alsoVerifies": [],
+   "title": "catalog shows the bars with name and price",
+   "name": "[SYS-SHOP-01] catalog shows the bars with name and price",
+   "file": "e2e/tests/shop.spec.ts",
+   "objective": "Verify SYS-SHOP-01 — the catalog shows every sellable bar with its name and price in euros.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset the demo data and open the shop home page on the tablet.",
+     "pass": "The catalog grid is shown.",
+     "fail": "The catalog does not load or shows an error."
+    },
+    {
+     "procedure": "Count the bar cards and read each name and price.",
+     "pass": "Four cards are shown, including \"Ghana 72% dark €5.90\" and \"House blend 70% €6.20\".",
+     "fail": "A card is missing, extra, or shows a wrong or unformatted price."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-SHOP-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.17
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.164
+    }
+   ],
+   "id": "TC-SYS-SHOP-01-01"
+  },
+  {
+   "plan": "TP-SHOP-SYS",
+   "mainReq": "SYS-SHOP-02",
+   "alsoVerifies": [],
+   "title": "shopper adds, changes and removes cart items",
+   "name": "[SYS-SHOP-02] shopper adds, changes and removes cart items",
+   "file": "e2e/tests/shop.spec.ts",
+   "objective": "Verify SYS-SHOP-02 — the shopper can add, change and remove cart items and always sees the right total.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, open Ghana 72% dark, tap Add to cart twice; open Hazelnut milk 45%, tap Add to cart once.",
+     "pass": "Each tap shows \"Added to cart\" and the header shows Cart 3.",
+     "fail": "An add is not confirmed or the count is wrong."
+    },
+    {
+     "procedure": "Open the cart.",
+     "pass": "The Pay button shows €18.70.",
+     "fail": "Any other total."
+    },
+    {
+     "procedure": "Tap − on Ghana 72% dark.",
+     "pass": "The Pay button shows €12.80.",
+     "fail": "The total does not update."
+    },
+    {
+     "procedure": "Tap ✕ on Hazelnut milk 45%.",
+     "pass": "One line remains and the Pay button shows €5.90.",
+     "fail": "The line remains or the total is wrong."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-SHOP-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.636
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.628
+    }
+   ],
+   "id": "TC-SYS-SHOP-02-01"
+  },
+  {
+   "plan": "TP-SHOP-SYS",
+   "mainReq": "SYS-SHOP-03",
+   "alsoVerifies": [],
+   "title": "checkout with simulated payment returns an order number",
+   "name": "[SYS-SHOP-03] checkout with simulated payment returns an order number",
+   "file": "e2e/tests/shop.spec.ts",
+   "objective": "Verify SYS-SHOP-03 — checkout completes with a simulated payment, collects no card data and returns an order number.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Ghana 72% dark to the cart and open the cart.",
+     "pass": "The checkout shows \"Simulated payment — no card details are collected\" and has no card fields.",
+     "fail": "Any card number, expiry or CVV field is shown."
+    },
+    {
+     "procedure": "Tick \"This order contains soy\" and tap Pay.",
+     "pass": "\"Order CT-nnnnn is confirmed\" is shown with the total.",
+     "fail": "No confirmation, or an error is shown."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-SHOP-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.352
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.357
+    }
+   ],
+   "id": "TC-SYS-SHOP-03-01"
+  },
+  {
+   "plan": "TP-SHOP-SYS",
+   "mainReq": "SYS-SHOP-04",
+   "alsoVerifies": [
+    "SW-SHOP-05"
+   ],
+   "title": "every screen fits the tablet with 44 px touch targets",
+   "name": "[SYS-SHOP-04] [SW-SHOP-05] every screen fits the tablet with 44 px touch targets",
+   "file": "e2e/tests/shop.spec.ts",
+   "objective": "Verify SYS-SHOP-04 and SW-SHOP-05 — every screen fits the tablet in landscape and portrait, with touch targets of at least 44 × 44 px.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "In landscape, open the catalog, a product page, the cart (also with Seville selected) and the presenter panel.",
+     "pass": "No screen scrolls sideways; every button, link, tick box and dropdown is comfortable to tap.",
+     "fail": "A screen scrolls sideways or a control is smaller than 44 × 44 px."
+    },
+    {
+     "procedure": "Repeat in portrait.",
+     "pass": "Same result in portrait.",
+     "fail": "A screen scrolls sideways or a control is too small in portrait."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-SHOP-04\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.966
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.92
+    }
+   ],
+   "id": "TC-SYS-SHOP-04-01"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-01",
+   "alsoVerifies": [],
+   "title": "lists sellable products with every field",
+   "name": "[SW-SHOP-01] lists sellable products with every field",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-SHOP-01: given the demo baseline, when GET /api/products is called, then gh, hz, ec and bl are returned in that order, each with name, priceCents, contains, mayContain, batch, recalled and a five-step origin journey with its verification date.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/products is called.",
+     "pass": "gh, hz, ec and bl are returned in that order, each with name, priceCents, contains, mayContain, batch, recalled and a five-step origin journey with its verification date.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"lists sellable products with every field\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.041228132
+    }
+   ],
+   "id": "TC-SW-SHOP-01-01"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-01",
+   "alsoVerifies": [],
+   "title": "unknown product is 404",
+   "name": "[SW-SHOP-01] unknown product is 404",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-SHOP-01: given the demo baseline, when GET /api/products/nope is called, then the response is 404.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/products/nope is called.",
+     "pass": "the response is 404.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"unknown product is 404\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.005564687
+    }
+   ],
+   "id": "TC-SW-SHOP-01-02"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-02",
+   "alsoVerifies": [],
+   "title": "card shows name and EUR price and links to the product page",
+   "name": "[SW-SHOP-02] card shows name and EUR price and links to the product page",
+   "file": "web/test/catalog.test.tsx",
+   "objective": "Verify SW-SHOP-02: given the catalog screen with Ghana 72% dark priced at 590 cents, when the catalog renders, then the card shows \"€5.90\" and links to #/p/gh.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog screen with Ghana 72% dark priced at 590 cents.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the catalog renders.",
+     "pass": "the card shows \"€5.90\" and links to #/p/gh.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"card shows name and EUR price and links to the product page\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.125531634
+    }
+   ],
+   "id": "TC-SW-SHOP-02-01"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-03",
+   "alsoVerifies": [],
+   "title": "add, change and remove items with recalculated total",
+   "name": "[SW-SHOP-03] add, change and remove items with recalculated total",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-SHOP-03: given an empty cart for session s1, when 2 × gh and 1 × hz are added, gh is changed to 1 and hz is removed, then the totals returned are 1180, 1870, 1280 and finally 590 cents with only gh left.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an empty cart for session s1.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: 2 × gh and 1 × hz are added, gh is changed to 1 and hz is removed.",
+     "pass": "the totals returned are 1180, 1870, 1280 and finally 590 cents with only gh left.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"add, change and remove items with recalculated total\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.158418432
+    }
+   ],
+   "id": "TC-SW-SHOP-03-01"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-03",
+   "alsoVerifies": [],
+   "title": "unknown session returns an empty cart",
+   "name": "[SW-SHOP-03] unknown session returns an empty cart",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-SHOP-03: given a session id that was never used, when GET /api/cart/never-seen is called, then 200 with no items, no removed notices and total 0.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a session id that was never used.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/cart/never-seen is called.",
+     "pass": "200 with no items, no removed notices and total 0.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"unknown session returns an empty cart\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.006058356
+    }
+   ],
+   "id": "TC-SW-SHOP-03-02"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-03",
+   "alsoVerifies": [],
+   "title": "invalid quantities and session ids are refused with 400",
+   "name": "[SW-SHOP-03] invalid quantities and session ids are refused with 400",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-SHOP-03: given the demo baseline, when quantities 0, -1, 1.5, 21, \"2\" and null are sent, 21 of one bar is reached in two steps, a 65-character session id is used and the unverified md is added, then every invalid request is refused with 400 INVALID_REQUEST, and adding md returns 404.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: quantities 0, -1, 1.5, 21, \"2\" and null are sent, 21 of one bar is reached in two steps, a 65-character session id is used and the unverified md is added.",
+     "pass": "every invalid request is refused with 400 INVALID_REQUEST, and adding md returns 404.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"invalid quantities and session ids are refused with 400\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.039939023
+    }
+   ],
+   "id": "TC-SW-SHOP-03-03"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-03",
+   "alsoVerifies": [],
+   "title": "add to cart sends the product to the session cart",
+   "name": "[SW-SHOP-03] add to cart sends the product to the session cart",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-SHOP-03: given the product page of Ghana 72% dark with the API mocked, when Add to cart is tapped, then the cart API is called with session s1, product gh and quantity 1 and \"Added to cart\" is shown.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of Ghana 72% dark with the API mocked.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: Add to cart is tapped.",
+     "pass": "the cart API is called with session s1, product gh and quantity 1 and \"Added to cart\" is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"add to cart sends the product to the session cart\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.060829094
+    }
+   ],
+   "id": "TC-SW-SHOP-03-04"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-04",
+   "alsoVerifies": [],
+   "title": "valid order is recorded with an order number and simulated payment",
+   "name": "[SW-SHOP-04] valid order is recorded with an order number and simulated payment",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-SHOP-04: given a cart with 2 × gh, when an order to Berlin is placed with soy acknowledged, then 201 with order number CT-nnnnn and total 1180; the stored payment reference starts with SIM-; the cart is empty.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with 2 × gh.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: an order to Berlin is placed with soy acknowledged.",
+     "pass": "201 with order number CT-nnnnn and total 1180; the stored payment reference starts with SIM-; the cart is empty.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"valid order is recorded with an order number and simulated payment\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.155718417
+    }
+   ],
+   "id": "TC-SW-SHOP-04-01"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-04",
+   "alsoVerifies": [],
+   "title": "card data fields are refused",
+   "name": "[SW-SHOP-04] card data fields are refused",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-SHOP-04: given a cart with gh, when an order includes any of cardNumber, cvv, card, pan or expiry, then each order is refused with 400 INVALID_REQUEST.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with gh.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: an order includes any of cardNumber, cvv, card, pan or expiry.",
+     "pass": "each order is refused with 400 INVALID_REQUEST.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"card data fields are refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.027098253
+    }
+   ],
+   "id": "TC-SW-SHOP-04-02"
+  },
+  {
+   "plan": "TP-SHOP-SW",
+   "mainReq": "SW-SHOP-04",
+   "alsoVerifies": [],
+   "title": "empty cart or malformed body is refused",
+   "name": "[SW-SHOP-04] empty cart or malformed body is refused",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-SHOP-04: given an empty cart, then a cart with gh, when orders are placed with an empty cart, without allergenAck and with an unknown destination, then each order is refused with 400.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an empty cart, then a cart with gh.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: orders are placed with an empty cart, without allergenAck and with an unknown destination.",
+     "pass": "each order is refused with 400.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"empty cart or malformed body is refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.014146139
+    }
+   ],
+   "id": "TC-SW-SHOP-04-03"
+  },
+  {
+   "plan": "TP-ALG-SYS",
+   "mainReq": "SYS-ALG-01",
+   "alsoVerifies": [],
+   "title": "declared allergens are always shown on card, product page and checkout",
+   "name": "[SYS-ALG-01] declared allergens are always shown on card, product page and checkout",
+   "file": "e2e/tests/allergen.spec.ts",
+   "objective": "Verify SYS-ALG-01 — declared allergens are always visible on the card, the product page and the checkout line.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset and look at the Hazelnut milk 45% card.",
+     "pass": "Badges read milk, nuts and \"may: soy\".",
+     "fail": "A badge is missing or the may-contain badge is not distinct."
+    },
+    {
+     "procedure": "Open the product page.",
+     "pass": "The Allergens panel shows \"Contains milk, nuts\" and \"May contain soy\" and has no control to close or hide it.",
+     "fail": "The panel is missing, incomplete or can be collapsed."
+    },
+    {
+     "procedure": "Add the bar and open the cart.",
+     "pass": "The cart line shows the same three badges.",
+     "fail": "Badges are missing on the cart line."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ALG-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.444
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.495
+    }
+   ],
+   "id": "TC-SYS-ALG-01-01"
+  },
+  {
+   "plan": "TP-ALG-SYS",
+   "mainReq": "SYS-ALG-02",
+   "alsoVerifies": [],
+   "title": "shopper filters out bars by allergen",
+   "name": "[SYS-ALG-02] shopper filters out bars by allergen",
+   "file": "e2e/tests/allergen.spec.ts",
+   "objective": "Verify SYS-ALG-02 — the shopper can leave out bars by allergen, including bars that may contain it.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset and tap \"No milk\".",
+     "pass": "Only Ghana 72% dark remains.",
+     "fail": "A bar that contains or may contain milk is still shown."
+    },
+    {
+     "procedure": "Also tap \"No soy\".",
+     "pass": "\"No bars match this filter.\" is shown with a Clear filter button.",
+     "fail": "An empty grid without guidance, or a soy bar is shown."
+    },
+    {
+     "procedure": "Tap Clear filter.",
+     "pass": "All four bars are shown again.",
+     "fail": "The filter does not clear."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ALG-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.377
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.345
+    }
+   ],
+   "id": "TC-SYS-ALG-02-01"
+  },
+  {
+   "plan": "TP-ALG-SYS",
+   "mainReq": "SYS-ALG-03",
+   "alsoVerifies": [],
+   "title": "checkout requires acknowledgement of every declared allergen",
+   "name": "[SYS-ALG-03] checkout requires acknowledgement of every declared allergen",
+   "file": "e2e/tests/allergen.spec.ts",
+   "objective": "Verify SYS-ALG-03 — payment is possible only after every declared allergen in the order is acknowledged.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Hazelnut milk 45% and open the cart.",
+     "pass": "Pay is disabled and tick boxes ask to confirm milk and nuts.",
+     "fail": "Pay is enabled before acknowledgement."
+    },
+    {
+     "procedure": "Tick milk only.",
+     "pass": "Pay stays disabled.",
+     "fail": "Pay becomes enabled with one allergen unacknowledged."
+    },
+    {
+     "procedure": "Tick nuts and tap Pay.",
+     "pass": "The order is confirmed with an order number.",
+     "fail": "Pay stays disabled or the order is refused."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ALG-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.392
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.427
+    }
+   ],
+   "id": "TC-SYS-ALG-03-01"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-01",
+   "alsoVerifies": [],
+   "title": "exclude=milk omits products that contain or may contain milk",
+   "name": "[SW-ALG-01] exclude=milk omits products that contain or may contain milk",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-ALG-01: given the demo baseline, when GET /api/products?exclude=milk and ?exclude=nuts,soy are called, then exclude=milk returns only gh; exclude=nuts,soy returns only ec.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/products?exclude=milk and ?exclude=nuts,soy are called.",
+     "pass": "exclude=milk returns only gh; exclude=nuts,soy returns only ec.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"exclude=milk omits products that contain or may contain milk\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.012814636
+    }
+   ],
+   "id": "TC-SW-ALG-01-01"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-01",
+   "alsoVerifies": [],
+   "title": "allergen chips set the exclude list; no match shows how to clear the filter",
+   "name": "[SW-ALG-01] allergen chips set the exclude list; no match shows how to clear the filter",
+   "file": "web/test/catalog.test.tsx",
+   "objective": "Verify SW-ALG-01: given the catalog screen with the API mocked, when No milk and No soy are tapped, then Clear filter, then the API is called with [milk], then [milk, soy]; \"No bars match\" and Clear filter are shown; clearing calls the API with [] and shows bars again.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog screen with the API mocked.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: No milk and No soy are tapped, then Clear filter.",
+     "pass": "the API is called with [milk], then [milk, soy]; \"No bars match\" and Clear filter are shown; clearing calls the API with [] and shows bars again.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"allergen chips set the exclude list; no match shows how to clear the filter\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.093021151
+    }
+   ],
+   "id": "TC-SW-ALG-01-02"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-02",
+   "alsoVerifies": [],
+   "title": "allergen panel is visible on load and has no interactive control",
+   "name": "[SW-ALG-02] allergen panel is visible on load and has no interactive control",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ALG-02: given the product page of Hazelnut milk 45%, when the page renders, then the Allergens panel is visible with \"Contains milk, nuts\" and \"May contain soy\" and contains no button, link, input or collapsible element.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of Hazelnut milk 45%.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "the Allergens panel is visible with \"Contains milk, nuts\" and \"May contain soy\" and contains no button, link, input or collapsible element.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"allergen panel is visible on load and has no interactive control\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.138288718
+    }
+   ],
+   "id": "TC-SW-ALG-02-01"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-03",
+   "alsoVerifies": [],
+   "title": "order with allergens and no acknowledgement is refused",
+   "name": "[SW-ALG-03] order with allergens and no acknowledgement is refused",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-ALG-03: given a cart with Hazelnut milk 45%, when an order is placed with an empty allergenAck, then 409 with reason ALLERGEN_ACK_REQUIRED and detail \"milk, nuts\".",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with Hazelnut milk 45%.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: an order is placed with an empty allergenAck.",
+     "pass": "409 with reason ALLERGEN_ACK_REQUIRED and detail \"milk, nuts\".",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"order with allergens and no acknowledgement is refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.007409696
+    }
+   ],
+   "id": "TC-SW-ALG-03-01"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-03",
+   "alsoVerifies": [],
+   "title": "refuses declared allergens without acknowledgement",
+   "name": "[SW-ALG-03] refuses declared allergens without acknowledgement",
+   "file": "api/test/rules.test.ts",
+   "objective": "Verify SW-ALG-03: given items containing milk and nuts, when the allergen rule is checked with no, partial and full acknowledgement, and for items with no allergens, then no or partial acknowledgement is refused with ALLERGEN_ACK_REQUIRED naming \"milk, nuts\"; full acknowledgement and allergen-free items pass.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: items containing milk and nuts.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the allergen rule is checked with no, partial and full acknowledgement, and for items with no allergens.",
+     "pass": "no or partial acknowledgement is refused with ALLERGEN_ACK_REQUIRED naming \"milk, nuts\"; full acknowledgement and allergen-free items pass.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"refuses declared allergens without acknowledgement\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.001467951
+    }
+   ],
+   "id": "TC-SW-ALG-03-02"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-03",
+   "alsoVerifies": [],
+   "title": "pay stays disabled until every declared allergen is acknowledged",
+   "name": "[SW-ALG-03] pay stays disabled until every declared allergen is acknowledged",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-ALG-03: given the checkout screen with Hazelnut milk 45% in the cart, when milk is ticked, then nuts, then Pay is tapped, then Pay stays disabled after milk alone, is enabled after nuts, the order is sent with [milk, nuts] and the order number is shown.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen with Hazelnut milk 45% in the cart.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: milk is ticked, then nuts, then Pay is tapped.",
+     "pass": "Pay stays disabled after milk alone, is enabled after nuts, the order is sent with [milk, nuts] and the order number is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"pay stays disabled until every declared allergen is acknowledged\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.080676211
+    }
+   ],
+   "id": "TC-SW-ALG-03-03"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-04",
+   "alsoVerifies": [],
+   "title": "contains [milk, nuts] + mayContain [soy] gives three badges, one marked \"may\"",
+   "name": "[SW-ALG-04] contains [milk, nuts] + mayContain [soy] gives three badges, one marked \"may\"",
+   "file": "web/test/catalog.test.tsx",
+   "objective": "Verify SW-ALG-04: given the catalog with Hazelnut milk 45% (contains milk, nuts; may contain soy), when the card renders, then three badges read milk, nuts and \"may: soy\", and exactly one is marked as may-contain.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog with Hazelnut milk 45% (contains milk, nuts; may contain soy).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the card renders.",
+     "pass": "three badges read milk, nuts and \"may: soy\", and exactly one is marked as may-contain.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"contains \\[milk, nuts\\] \\+ mayContain \\[soy\\] gives three badges, one marked \"may\"\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.022638786
+    }
+   ],
+   "id": "TC-SW-ALG-04-01"
+  },
+  {
+   "plan": "TP-ALG-SW",
+   "mainReq": "SW-ALG-04",
+   "alsoVerifies": [],
+   "title": "checkout lines show allergen badges",
+   "name": "[SW-ALG-04] checkout lines show allergen badges",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-ALG-04: given the checkout screen with Hazelnut milk 45% in the cart, when the cart line renders, then the line shows badges milk, nuts and \"may: soy\".",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen with Hazelnut milk 45% in the cart.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the cart line renders.",
+     "pass": "the line shows badges milk, nuts and \"may: soy\".",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"checkout lines show allergen badges\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.017418203
+    }
+   ],
+   "id": "TC-SW-ALG-04-02"
+  },
+  {
+   "plan": "TP-HEAT-SYS",
+   "mainReq": "SYS-HEAT-01",
+   "alsoVerifies": [],
+   "title": "above 25 °C the order ships insulated for €3.50 more",
+   "name": "[SYS-HEAT-01] above 25 °C the order ships insulated for €3.50 more",
+   "file": "e2e/tests/heat.spec.ts",
+   "objective": "Verify SYS-HEAT-01 — above 25 °C the order ships in insulated packaging for €3.50 more.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Ghana 72% dark twice, open the cart and choose Deliver to Lisbon (forecast 29 °C).",
+     "pass": "The banner reads \"Insulated packaging · forecast 29 °C · +€3.50\".",
+     "fail": "No banner, a different condition, or a different surcharge."
+    },
+    {
+     "procedure": "Tick soy and check the Pay button, then pay.",
+     "pass": "Pay shows €15.30 and the confirmation shows Total €15.30.",
+     "fail": "The surcharge is not added to the total."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-HEAT-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.424
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.42
+    }
+   ],
+   "id": "TC-SYS-HEAT-01-01"
+  },
+  {
+   "plan": "TP-HEAT-SYS",
+   "mainReq": "SYS-HEAT-02",
+   "alsoVerifies": [],
+   "title": "above 32 °C delivery is blocked and store pickup is offered",
+   "name": "[SYS-HEAT-02] above 32 °C delivery is blocked and store pickup is offered",
+   "file": "e2e/tests/heat.spec.ts",
+   "objective": "Verify SYS-HEAT-02 — above 32 °C delivery is blocked and store pickup is offered instead.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Ghana 72% dark, open the cart and choose Deliver to Seville (forecast 34 °C).",
+     "pass": "The banner reads \"Too hot to ship · forecast 34 °C\" and offers store pickup.",
+     "fail": "Delivery is offered as normal."
+    },
+    {
+     "procedure": "Tick soy.",
+     "pass": "Pay stays disabled while delivery is selected.",
+     "fail": "Pay is enabled for delivery."
+    },
+    {
+     "procedure": "Tick \"Collect by store pickup instead\" and pay.",
+     "pass": "The order is confirmed.",
+     "fail": "Pickup is refused."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-HEAT-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.436
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.451
+    }
+   ],
+   "id": "TC-SYS-HEAT-02-01"
+  },
+  {
+   "plan": "TP-HEAT-SYS",
+   "mainReq": "SYS-HEAT-03",
+   "alsoVerifies": [],
+   "title": "shipping condition is shown before payment and follows the forecast",
+   "name": "[SYS-HEAT-03] shipping condition is shown before payment and follows the forecast",
+   "file": "e2e/tests/heat.spec.ts",
+   "objective": "Verify SYS-HEAT-03 — the shipping condition is shown above the Pay button and follows forecast changes without reloading.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Ghana 72% dark and open the cart (Berlin, 18 °C).",
+     "pass": "\"Standard shipping · forecast 18 °C\" is shown above the Pay button.",
+     "fail": "The banner is missing or below the Pay button."
+    },
+    {
+     "procedure": "On the presenter panel set Berlin to 30 °C; watch the cart for 5 seconds without reloading.",
+     "pass": "The banner changes to \"Insulated packaging · forecast 30 °C · +€3.50\" within 5 seconds.",
+     "fail": "The banner does not update within 5 seconds."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-HEAT-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 3.597
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 3.598
+    }
+   ],
+   "id": "TC-SYS-HEAT-03-01"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-01",
+   "alsoVerifies": [],
+   "title": "unknown destination is refused with 400",
+   "name": "[SW-HEAT-01] unknown destination is refused with 400",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-HEAT-01: given the demo baseline, when a shipping quote for Atlantis is requested, then the response is 400.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a shipping quote for Atlantis is requested.",
+     "pass": "the response is 400.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"unknown destination is refused with 400\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.003964324
+    }
+   ],
+   "id": "TC-SW-HEAT-01-01"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-01",
+   "alsoVerifies": [],
+   "title": "classifies forecast temperature at 25 and 32 °C",
+   "name": "[SW-HEAT-01] classifies forecast temperature at 25 and 32 °C",
+   "file": "api/test/rules.test.ts",
+   "objective": "Verify SW-HEAT-01: given the heat rule, when 25, 25.1, 32, 32.1 and -3 °C are classified, then 25 → standard, 25.1 → insulated, 32 → insulated, 32.1 → blocked, -3 → standard.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the heat rule.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: 25, 25.1, 32, 32.1 and -3 °C are classified.",
+     "pass": "25 → standard, 25.1 → insulated, 32 → insulated, 32.1 → blocked, -3 → standard.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"classifies forecast temperature at 25 and 32 °C\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.00188407
+    }
+   ],
+   "id": "TC-SW-HEAT-01-02"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-02",
+   "alsoVerifies": [],
+   "title": "Seville at 34 °C is blocked with alternatives",
+   "name": "[SW-HEAT-02] Seville at 34 °C is blocked with alternatives",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-HEAT-02: given the demo baseline (Seville 34 °C), when a shipping quote for Seville is requested, then condition blocked, 34 °C, surcharge 0 and alternatives other-date and pickup.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline (Seville 34 °C).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a shipping quote for Seville is requested.",
+     "pass": "condition blocked, 34 °C, surcharge 0 and alternatives other-date and pickup.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"Seville at 34 °C is blocked with alternatives\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.002645116
+    }
+   ],
+   "id": "TC-SW-HEAT-02-01"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-02",
+   "alsoVerifies": [],
+   "title": "delivery above 32 °C is refused; store pickup is accepted",
+   "name": "[SW-HEAT-02] delivery above 32 °C is refused; store pickup is accepted",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-HEAT-02: given a cart with gh and Seville at 34 °C, when a delivery order and then a pickup order are placed, then the delivery order is refused with 409 HEAT_BLOCKED; the pickup order is accepted with total 590.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with gh and Seville at 34 °C.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a delivery order and then a pickup order are placed.",
+     "pass": "the delivery order is refused with 409 HEAT_BLOCKED; the pickup order is accepted with total 590.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"delivery above 32 °C is refused; store pickup is accepted\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.010319004
+    }
+   ],
+   "id": "TC-SW-HEAT-02-02"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-02",
+   "alsoVerifies": [],
+   "title": "blocked destination disables delivery and offers store pickup",
+   "name": "[SW-HEAT-02] blocked destination disables delivery and offers store pickup",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-HEAT-02: given the checkout screen with gh in the cart and soy acknowledged, when Seville is chosen, then store pickup is ticked, then the banner says \"Too hot to ship\", Pay is disabled for delivery and enabled after choosing pickup.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen with gh in the cart and soy acknowledged.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: Seville is chosen, then store pickup is ticked.",
+     "pass": "the banner says \"Too hot to ship\", Pay is disabled for delivery and enabled after choosing pickup.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"blocked destination disables delivery and offers store pickup\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.118051133
+    }
+   ],
+   "id": "TC-SW-HEAT-02-03"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-03",
+   "alsoVerifies": [],
+   "title": "Lisbon at 29 °C is insulated with a 350 cent surcharge",
+   "name": "[SW-HEAT-03] Lisbon at 29 °C is insulated with a 350 cent surcharge",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-HEAT-03: given the demo baseline (Lisbon 29 °C), when a shipping quote for Lisbon is requested, then condition insulated, 29 °C, surcharge 350 cents, no alternatives.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline (Lisbon 29 °C).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a shipping quote for Lisbon is requested.",
+     "pass": "condition insulated, 29 °C, surcharge 350 cents, no alternatives.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"Lisbon at 29 °C is insulated with a 350 cent surcharge\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.003077726
+    }
+   ],
+   "id": "TC-SW-HEAT-03-01"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-03",
+   "alsoVerifies": [],
+   "title": "insulated destination adds 350 cents to the total",
+   "name": "[SW-HEAT-03] insulated destination adds 350 cents to the total",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-HEAT-03: given a cart with 2 × gh, when an order to Lisbon is placed, then 201 with total 1530 cents.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with 2 × gh.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: an order to Lisbon is placed.",
+     "pass": "201 with total 1530 cents.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"insulated destination adds 350 cents to the total\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.008460846
+    }
+   ],
+   "id": "TC-SW-HEAT-03-02"
+  },
+  {
+   "plan": "TP-HEAT-SW",
+   "mainReq": "SW-HEAT-04",
+   "alsoVerifies": [],
+   "title": "banner shows condition, temperature and surcharge above the pay button",
+   "name": "[SW-HEAT-04] banner shows condition, temperature and surcharge above the pay button",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-HEAT-04: given the checkout screen with 2 × gh and Lisbon at 30 °C, when Lisbon is chosen, then the banner reads Insulated packaging, 30 °C, +€3.50, appears before the Pay button, and Pay shows €15.30.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen with 2 × gh and Lisbon at 30 °C.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: Lisbon is chosen.",
+     "pass": "the banner reads Insulated packaging, 30 °C, +€3.50, appears before the Pay button, and Pay shows €15.30.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"banner shows condition, temperature and surcharge above the pay button\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.21504767
+    }
+   ],
+   "id": "TC-SW-HEAT-04-01"
+  },
+  {
+   "plan": "TP-REC-SYS",
+   "mainReq": "SYS-REC-01",
+   "alsoVerifies": [],
+   "title": "a recalled batch stops selling within 5 seconds",
+   "name": "[SYS-REC-01] a recalled batch stops selling within 5 seconds",
+   "file": "e2e/tests/recall.spec.ts",
+   "objective": "Verify SYS-REC-01 — once a batch is recalled, its bars cannot be sold, and the tablet shows the recall within 5 seconds.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset; on a second device put Ghana 72% dark in a cart; show the catalog on the tablet.",
+     "pass": "Ghana 72% dark shows Deforestation-free.",
+     "fail": "The bar is already marked recalled."
+    },
+    {
+     "procedure": "On the presenter panel recall B-2231, then immediately try to pay on the second device.",
+     "pass": "The payment is refused because batch B-2231 was recalled.",
+     "fail": "The order is accepted."
+    },
+    {
+     "procedure": "Watch the tablet catalog without reloading.",
+     "pass": "The card shows \"Recalled · B-2231\" within 5 seconds.",
+     "fail": "The recall shows later than 5 seconds or only after reloading."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-REC-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 3.478
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 3.467
+    }
+   ],
+   "id": "TC-SYS-REC-01-01"
+  },
+  {
+   "plan": "TP-REC-SYS",
+   "mainReq": "SYS-REC-02",
+   "alsoVerifies": [],
+   "title": "recalled items are removed from carts with a notice",
+   "name": "[SYS-REC-02] recalled items are removed from carts with a notice",
+   "file": "e2e/tests/recall.spec.ts",
+   "objective": "Verify SYS-REC-02 — recalled items leave every cart with a visible notice and no longer count in the total.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset, add Hazelnut milk 45% and House blend 70%, open the cart.",
+     "pass": "Pay shows €13.10.",
+     "fail": "Any other total."
+    },
+    {
+     "procedure": "On the presenter panel recall B-2250 and watch the cart.",
+     "pass": "Within 5 seconds the notice \"House blend 70% was removed: batch B-2250 was recalled.\" appears and Pay shows €6.90.",
+     "fail": "No notice, or the blend still counts in the total."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-REC-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 3.712
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 3.708
+    }
+   ],
+   "id": "TC-SYS-REC-02-01"
+  },
+  {
+   "plan": "TP-REC-SYS",
+   "mainReq": "SYS-REC-03",
+   "alsoVerifies": [],
+   "title": "the product shows its recall status and cannot be added",
+   "name": "[SYS-REC-03] the product shows its recall status and cannot be added",
+   "file": "e2e/tests/recall.spec.ts",
+   "objective": "Verify SYS-REC-03 — a recalled product shows its recall status with the batch and cannot be added to the cart.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset and look at the Ecuador 85% intense card.",
+     "pass": "The card shows \"Recalled · B-2207\".",
+     "fail": "No recall badge."
+    },
+    {
+     "procedure": "Open the product page.",
+     "pass": "\"Recalled · B-2207\" is shown and there is no Add to cart button.",
+     "fail": "The bar can be added to the cart."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-REC-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.186
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.176
+    }
+   ],
+   "id": "TC-SYS-REC-03-01"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-01",
+   "alsoVerifies": [],
+   "title": "recalled product exposes recalled status and batch",
+   "name": "[SW-REC-01] recalled product exposes recalled status and batch",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-REC-01: given the demo baseline (B-2207 recalled), when GET /api/products/ec is called, then recalled is true and batch is B-2207.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline (B-2207 recalled).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/products/ec is called.",
+     "pass": "recalled is true and batch is B-2207.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"recalled product exposes recalled status and batch\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004282095
+    }
+   ],
+   "id": "TC-SW-REC-01-01"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-01",
+   "alsoVerifies": [],
+   "title": "recalled product shows \"Recalled · B-2207\"",
+   "name": "[SW-REC-01] recalled product shows \"Recalled · B-2207\"",
+   "file": "web/test/catalog.test.tsx",
+   "objective": "Verify SW-REC-01: given the catalog with Ecuador 85% intense recalled, when the catalog renders, then the card shows \"Recalled · B-2207\".",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog with Ecuador 85% intense recalled.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the catalog renders.",
+     "pass": "the card shows \"Recalled · B-2207\".",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"recalled product shows \"Recalled · B-2207\"\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.017746179
+    }
+   ],
+   "id": "TC-SW-REC-01-02"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-01",
+   "alsoVerifies": [],
+   "title": "recalled product shows the badge and no add-to-cart button",
+   "name": "[SW-REC-01] recalled product shows the badge and no add-to-cart button",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-REC-01: given the product page of Ecuador 85% intense (recalled), when the page renders, then \"Recalled · B-2207\" is shown and there is no Add to cart button.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of Ecuador 85% intense (recalled).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "\"Recalled · B-2207\" is shown and there is no Add to cart button.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"recalled product shows the badge and no add-to-cart button\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.013201951
+    }
+   ],
+   "id": "TC-SW-REC-01-03"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-02",
+   "alsoVerifies": [],
+   "title": "adding an item from a recalled batch is refused",
+   "name": "[SW-REC-02] adding an item from a recalled batch is refused",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-REC-02: given the demo baseline, when Ecuador 85% intense is added to a cart, then 409 with reason RECALLED_BATCH and detail B-2207.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: Ecuador 85% intense is added to a cart.",
+     "pass": "409 with reason RECALLED_BATCH and detail B-2207.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"adding an item from a recalled batch is refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004782233
+    }
+   ],
+   "id": "TC-SW-REC-02-01"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-02",
+   "alsoVerifies": [],
+   "title": "batch recalled between add-to-cart and pay is refused at payment",
+   "name": "[SW-REC-02] batch recalled between add-to-cart and pay is refused at payment",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-REC-02: given a cart with House blend 70%, when batch B-2250 is recalled and then the order is placed, then 409 RECALLED_BATCH with detail B-2250 and no order is stored.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with House blend 70%.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: batch B-2250 is recalled and then the order is placed.",
+     "pass": "409 RECALLED_BATCH with detail B-2250 and no order is stored.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"batch recalled between add-to-cart and pay is refused at payment\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.007986422
+    }
+   ],
+   "id": "TC-SW-REC-02-02"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-02",
+   "alsoVerifies": [],
+   "title": "refuses items from a recalled batch, naming the batch",
+   "name": "[SW-REC-02] refuses items from a recalled batch, naming the batch",
+   "file": "api/test/rules.test.ts",
+   "objective": "Verify SW-REC-02: given items from batches B-2231 (not recalled) and B-2207 (recalled), when the recall rule is checked, then refused with RECALLED_BATCH and detail B-2207; items from B-2231 alone pass.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: items from batches B-2231 (not recalled) and B-2207 (recalled).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the recall rule is checked.",
+     "pass": "refused with RECALLED_BATCH and detail B-2207; items from B-2231 alone pass.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"refuses items from a recalled batch, naming the batch\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.000465363
+    }
+   ],
+   "id": "TC-SW-REC-02-03"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-02",
+   "alsoVerifies": [],
+   "title": "refusal at payment is explained and the cart refreshed",
+   "name": "[SW-REC-02] refusal at payment is explained and the cart refreshed",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-REC-02: given the checkout screen where the order API refuses with RECALLED_BATCH B-2231, when soy is ticked and Pay is tapped, then an alert says batch B-2231 was recalled and the cart is fetched again.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen where the order API refuses with RECALLED_BATCH B-2231.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: soy is ticked and Pay is tapped.",
+     "pass": "an alert says batch B-2231 was recalled and the cart is fetched again.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"refusal at payment is explained and the cart refreshed\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.056744888
+    }
+   ],
+   "id": "TC-SW-REC-02-04"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-03",
+   "alsoVerifies": [],
+   "title": "recalled cart items are removed with a notice and excluded from the total",
+   "name": "[SW-REC-03] recalled cart items are removed with a notice and excluded from the total",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-REC-03: given a cart with Hazelnut milk 45% and House blend 70%, when B-2250 is recalled and the cart is read, then only hz remains, total 690, and a removed notice names House blend 70% with RECALLED_BATCH B-2250.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with Hazelnut milk 45% and House blend 70%.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: B-2250 is recalled and the cart is read.",
+     "pass": "only hz remains, total 690, and a removed notice names House blend 70% with RECALLED_BATCH B-2250.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"recalled cart items are removed with a notice and excluded from the total\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.010788792
+    }
+   ],
+   "id": "TC-SW-REC-03-01"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-03",
+   "alsoVerifies": [],
+   "title": "the removed notice is reported on every read, not only the first",
+   "name": "[SW-REC-03] the removed notice is reported on every read, not only the first",
+   "file": "api/test/cart.test.ts",
+   "objective": "Verify SW-REC-03: given a cart with hz and bl, and B-2250 recalled, when the cart is read twice and then the order is placed, then the second read still reports the removed notice with total 690; the order succeeds with 690; afterwards no notice remains.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with hz and bl, and B-2250 recalled.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the cart is read twice and then the order is placed.",
+     "pass": "the second read still reports the removed notice with total 690; the order succeeds with 690; afterwards no notice remains.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"the removed notice is reported on every read, not only the first\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.019634968
+    }
+   ],
+   "id": "TC-SW-REC-03-02"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-03",
+   "alsoVerifies": [],
+   "title": "removed recalled item shows a notice on the line",
+   "name": "[SW-REC-03] removed recalled item shows a notice on the line",
+   "file": "web/test/checkout.test.tsx",
+   "objective": "Verify SW-REC-03: given the checkout screen whose cart reports House blend 70% removed for B-2250, when the checkout renders, then \"House blend 70% was removed: batch B-2250 was recalled\" is shown.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout screen whose cart reports House blend 70% removed for B-2250.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the checkout renders.",
+     "pass": "\"House blend 70% was removed: batch B-2250 was recalled\" is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"removed recalled item shows a notice on the line\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.012118689
+    }
+   ],
+   "id": "TC-SW-REC-03-03"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-04",
+   "alsoVerifies": [],
+   "title": "a recall shows on the very next request",
+   "name": "[SW-REC-04] a recall shows on the very next request",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-REC-04: given the demo baseline, when B-2231 is recalled in the database and GET /api/products/gh is called right after, then gh is reported as recalled.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: B-2231 is recalled in the database and GET /api/products/gh is called right after.",
+     "pass": "gh is reported as recalled.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"a recall shows on the very next request\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004008051
+    }
+   ],
+   "id": "TC-SW-REC-04-01"
+  },
+  {
+   "plan": "TP-REC-SW",
+   "mainReq": "SW-REC-04",
+   "alsoVerifies": [],
+   "title": "catalog refreshes every 3 seconds",
+   "name": "[SW-REC-04] catalog refreshes every 3 seconds",
+   "file": "web/test/catalog.test.tsx",
+   "objective": "Verify SW-REC-04: given the catalog screen with fake timers, when 3 seconds pass after the first load, then the product list is requested once more.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog screen with fake timers.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: 3 seconds pass after the first load.",
+     "pass": "the product list is requested once more.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"catalog refreshes every 3 seconds\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.023962891
+    }
+   ],
+   "id": "TC-SW-REC-04-02"
+  },
+  {
+   "plan": "TP-ORI-SYS",
+   "mainReq": "SYS-ORI-01",
+   "alsoVerifies": [],
+   "title": "only verified deforestation-free bars are listed",
+   "name": "[SYS-ORI-01] only verified deforestation-free bars are listed",
+   "file": "e2e/tests/origin.spec.ts",
+   "objective": "Verify SYS-ORI-01 — only bars with verified deforestation-free origin are offered.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Reset and look through the catalog.",
+     "pass": "Four bars are shown and Madagascar 68% (unverified origin) is not among them.",
+     "fail": "Madagascar 68% is listed."
+    },
+    {
+     "procedure": "Open the address /#/p/md directly.",
+     "pass": "\"This bar is not available.\" is shown.",
+     "fail": "The product page of the unverified bar opens."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ORI-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.186
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.182
+    }
+   ],
+   "id": "TC-SYS-ORI-01-01"
+  },
+  {
+   "plan": "TP-ORI-SYS",
+   "mainReq": "SYS-ORI-02",
+   "alsoVerifies": [],
+   "title": "product page shows the journey from farm to box",
+   "name": "[SYS-ORI-02] product page shows the journey from farm to box",
+   "file": "e2e/tests/origin.spec.ts",
+   "objective": "Verify SYS-ORI-02 — the product page shows the origin journey from farm to box in order.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Open Ghana 72% dark.",
+     "pass": "The journey reads, in order: Kuapa Kokoo co-op, Ghana → Fermentation, Kumasi → Factory, Zurich → Batch B-2231 → Your box.",
+     "fail": "A step is missing or out of order."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ORI-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.151
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.156
+    }
+   ],
+   "id": "TC-SYS-ORI-02-01"
+  },
+  {
+   "plan": "TP-ORI-SYS",
+   "mainReq": "SYS-ORI-03",
+   "alsoVerifies": [],
+   "title": "product page shows the verification date",
+   "name": "[SYS-ORI-03] product page shows the verification date",
+   "file": "e2e/tests/origin.spec.ts",
+   "objective": "Verify SYS-ORI-03 — the product page shows when the origin was verified.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Open Ghana 72% dark.",
+     "pass": "\"Deforestation-free, verified 2 Nov 2026\" is shown.",
+     "fail": "No date, or a wrong or unreadable date."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ORI-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.159
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.147
+    }
+   ],
+   "id": "TC-SYS-ORI-03-01"
+  },
+  {
+   "plan": "TP-ORI-SYS",
+   "mainReq": "SYS-ORI-04",
+   "alsoVerifies": [],
+   "title": "with the regulator rule on, blends show their origin share",
+   "name": "[SYS-ORI-04] with the regulator rule on, blends show their origin share",
+   "file": "e2e/tests/origin.spec.ts",
+   "objective": "Verify SYS-ORI-04 — with the regulator rule on, blended bars show their cocoa origin share by country.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Reset and open House blend 70%.",
+     "pass": "No origin share bar is shown.",
+     "fail": "The share bar shows while the rule is off."
+    },
+    {
+     "procedure": "On the presenter panel switch on the regulator rule; watch the product page.",
+     "pass": "Within 5 seconds a bar shows \"Ghana 60%\" and \"Ecuador 40%\".",
+     "fail": "No share bar, or wrong shares."
+    },
+    {
+     "procedure": "Open Ghana 72% dark (single origin).",
+     "pass": "No share bar is shown.",
+     "fail": "A share bar is shown for a single-origin bar."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ORI-04\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 3.501
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 3.499
+    }
+   ],
+   "id": "TC-SYS-ORI-04-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-01",
+   "alsoVerifies": [],
+   "title": "needs every origin batch verified",
+   "name": "[SW-ORI-01] needs every origin batch verified",
+   "file": "api/test/rules.test.ts",
+   "objective": "Verify SW-ORI-01: given origin batch lists with one unverified, all verified, and none, when the origin rule is checked, then one unverified or none is refused with ORIGIN_UNVERIFIED; all verified passes.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: origin batch lists with one unverified, all verified, and none.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the origin rule is checked.",
+     "pass": "one unverified or none is refused with ORIGIN_UNVERIFIED; all verified passes.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"needs every origin batch verified\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.000471301
+    }
+   ],
+   "id": "TC-SW-ORI-01-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-02",
+   "alsoVerifies": [],
+   "title": "unverified product is absent from the catalog and its detail is 404",
+   "name": "[SW-ORI-02] unverified product is absent from the catalog and its detail is 404",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-ORI-02: given the demo baseline (md unverified), when the catalog and GET /api/products/md are requested, then md is not listed and its detail returns 404.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline (md unverified).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the catalog and GET /api/products/md are requested.",
+     "pass": "md is not listed and its detail returns 404.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"unverified product is absent from the catalog and its detail is 404\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.010080455
+    }
+   ],
+   "id": "TC-SW-ORI-02-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-03",
+   "alsoVerifies": [],
+   "title": "origin journey shows the five steps in order",
+   "name": "[SW-ORI-03] origin journey shows the five steps in order",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ORI-03: given the product page of Ghana 72% dark, when the page renders, then the Origin journey list reads Kuapa Kokoo co-op, Ghana; Fermentation, Kumasi; Factory, Zurich; Batch B-2231; Your box.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of Ghana 72% dark.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "the Origin journey list reads Kuapa Kokoo co-op, Ghana; Fermentation, Kumasi; Factory, Zurich; Batch B-2231; Your box.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"origin journey shows the five steps in order\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.027091864
+    }
+   ],
+   "id": "TC-SW-ORI-03-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-04",
+   "alsoVerifies": [],
+   "title": "verification 2026-11-02 shows \"verified 2 Nov 2026\"",
+   "name": "[SW-ORI-04] verification 2026-11-02 shows \"verified 2 Nov 2026\"",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ORI-04: given the product page of a bar verified on 2026-11-02, when the page renders, then \"Deforestation-free, verified 2 Nov 2026\" is shown.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of a bar verified on 2026-11-02.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "\"Deforestation-free, verified 2 Nov 2026\" is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"verification 2026-11-02 shows \"verified 2 Nov 2026\"\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.020442138
+    }
+   ],
+   "id": "TC-SW-ORI-04-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-05",
+   "alsoVerifies": [],
+   "title": "blends return originShare summing to 100; single-origin bars do not",
+   "name": "[SW-ORI-05] blends return originShare summing to 100; single-origin bars do not",
+   "file": "api/test/catalog.test.ts",
+   "objective": "Verify SW-ORI-05: given the demo baseline, when GET /api/products/bl and /api/products/gh are called, then bl has originShare Ghana 60 and Ecuador 40, summing to 100; gh has no originShare.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/products/bl and /api/products/gh are called.",
+     "pass": "bl has originShare Ghana 60 and Ecuador 40, summing to 100; gh has no originShare.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"blends return originShare summing to 100; single-origin bars do not\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.009213922
+    }
+   ],
+   "id": "TC-SW-ORI-05-01"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-05",
+   "alsoVerifies": [],
+   "title": "regulator rule can be switched on and is public in settings",
+   "name": "[SW-ORI-05] regulator rule can be switched on and is public in settings",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ORI-05: given the demo baseline (regulator rule off), when the presenter switches the regulator rule on, then GET /api/settings changes from regulatorRule false to true.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline (regulator rule off).",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the presenter switches the regulator rule on.",
+     "pass": "GET /api/settings changes from regulatorRule false to true.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"regulator rule can be switched on and is public in settings\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.01148221
+    }
+   ],
+   "id": "TC-SW-ORI-05-02"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-05",
+   "alsoVerifies": [],
+   "title": "blend shows the origin share bar only when the regulator rule is on",
+   "name": "[SW-ORI-05] blend shows the origin share bar only when the regulator rule is on",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ORI-05: given the product page of House blend 70% with the regulator rule on, when the page renders, then a share bar labelled \"Cocoa origin share Ghana 60%, Ecuador 40%\" shows \"Ghana 60%\".",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of House blend 70% with the regulator rule on.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "a share bar labelled \"Cocoa origin share Ghana 60%, Ecuador 40%\" shows \"Ghana 60%\".",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"blend shows the origin share bar only when the regulator rule is on\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.02284048
+    }
+   ],
+   "id": "TC-SW-ORI-05-03"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-05",
+   "alsoVerifies": [],
+   "title": "with the regulator rule off the share bar is absent",
+   "name": "[SW-ORI-05] with the regulator rule off the share bar is absent",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ORI-05: given the product page of House blend 70% with the regulator rule off, when the page renders, then no origin share bar is shown.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of House blend 70% with the regulator rule off.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "no origin share bar is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"with the regulator rule off the share bar is absent\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.034156971
+    }
+   ],
+   "id": "TC-SW-ORI-05-04"
+  },
+  {
+   "plan": "TP-ORI-SW",
+   "mainReq": "SW-ORI-05",
+   "alsoVerifies": [],
+   "title": "single-origin bars never show the share bar",
+   "name": "[SW-ORI-05] single-origin bars never show the share bar",
+   "file": "web/test/product.test.tsx",
+   "objective": "Verify SW-ORI-05: given the product page of Ghana 72% dark with the regulator rule on, when the page renders, then no origin share bar is shown.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": true,
+   "steps": [
+    {
+     "procedure": "Set up: the product page of Ghana 72% dark with the regulator rule on.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the page renders.",
+     "pass": "no origin share bar is shown.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"single-origin bars never show the share bar\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.034793827
+    }
+   ],
+   "id": "TC-SW-ORI-05-05"
+  },
+  {
+   "plan": "TP-SYSARCH-SYS",
+   "mainReq": "SYS-ARC-01",
+   "alsoVerifies": [],
+   "title": "rules are enforced by the server, not only the screen",
+   "name": "[SYS-ARC-01] rules are enforced by the server, not only the screen",
+   "file": "e2e/tests/architecture.spec.ts",
+   "objective": "Verify SYS-ARC-01 — every rule is enforced by the server even when the screen is bypassed.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Using an API client, add Ecuador 85% intense (recalled) to a cart.",
+     "pass": "Refused with 409 RECALLED_BATCH.",
+     "fail": "The bar is added."
+    },
+    {
+     "procedure": "Add Hazelnut milk 45% and order without allergen acknowledgement.",
+     "pass": "Refused with ALLERGEN_ACK_REQUIRED.",
+     "fail": "The order is accepted."
+    },
+    {
+     "procedure": "Order with acknowledgement for delivery to Seville (34 °C).",
+     "pass": "Refused with HEAT_BLOCKED.",
+     "fail": "The order is accepted."
+    },
+    {
+     "procedure": "Add Madagascar 68% (unverified) to a cart.",
+     "pass": "Refused with 404.",
+     "fail": "The bar is added."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ARC-01\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.029
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.026
+    }
+   ],
+   "id": "TC-SYS-ARC-01-01"
+  },
+  {
+   "plan": "TP-SYSARCH-SYS",
+   "mainReq": "SYS-ARC-02",
+   "alsoVerifies": [],
+   "title": "the shop calls no outside service while shopping",
+   "name": "[SYS-ARC-02] the shop calls no outside service while shopping",
+   "file": "e2e/tests/architecture.spec.ts",
+   "objective": "Verify SYS-ARC-02 — weather and origin services are simulated; a full purchase makes no request outside the CocoaTrace service.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Watch network traffic (browser developer tools or proxy) while adding a bar, choosing Lisbon and paying.",
+     "pass": "The order is confirmed and every request goes to the CocoaTrace address.",
+     "fail": "Any request goes to another host."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ARC-02\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.343
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.361
+    }
+   ],
+   "id": "TC-SYS-ARC-02-01"
+  },
+  {
+   "plan": "TP-SYSARCH-SYS",
+   "mainReq": "SYS-ARC-03",
+   "alsoVerifies": [],
+   "title": "the presenter panel needs the passcode",
+   "name": "[SYS-ARC-03] the presenter panel needs the passcode",
+   "file": "e2e/tests/architecture.spec.ts",
+   "objective": "Verify SYS-ARC-03 — the presenter panel and its controls require the demo passcode.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Tap ⚙, enter a wrong passcode and tap Unlock.",
+     "pass": "\"Wrong passcode\" is shown and the panel stays locked.",
+     "fail": "The panel opens."
+    },
+    {
+     "procedure": "Send a recall request to the API without a presenter token.",
+     "pass": "Refused with 401.",
+     "fail": "The batch is recalled."
+    },
+    {
+     "procedure": "Enter the correct passcode.",
+     "pass": "The presenter panel opens.",
+     "fail": "The panel stays locked."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ARC-03\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.302
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.29
+    }
+   ],
+   "id": "TC-SYS-ARC-03-01"
+  },
+  {
+   "plan": "TP-SYSARCH-SYS",
+   "mainReq": "SYS-ARC-04",
+   "alsoVerifies": [],
+   "title": "requirement IDs appear on screen only when switched on",
+   "name": "[SYS-ARC-04] requirement IDs appear on screen only when switched on",
+   "file": "e2e/tests/architecture.spec.ts",
+   "objective": "Verify SYS-ARC-04 — requirement-ID chips are hidden by default and appear on the screens when the presenter switches them on.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Open the catalog.",
+     "pass": "No requirement-ID chips are visible.",
+     "fail": "Chips are visible by default."
+    },
+    {
+     "procedure": "On the presenter panel switch on Requirement-ID overlay, then open the catalog.",
+     "pass": "The Ecuador 85% card shows chips including SYS-REC-03.",
+     "fail": "No chips appear."
+    },
+    {
+     "procedure": "Switch the overlay off and open the catalog.",
+     "pass": "No chips are visible.",
+     "fail": "Chips remain."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ARC-04\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.458
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.46
+    }
+   ],
+   "id": "TC-SYS-ARC-04-01"
+  },
+  {
+   "plan": "TP-SYSARCH-SYS",
+   "mainReq": "SYS-ARC-05",
+   "alsoVerifies": [],
+   "title": "reset restores the demo baseline",
+   "name": "[SYS-ARC-05] reset restores the demo baseline",
+   "file": "e2e/tests/architecture.spec.ts",
+   "objective": "Verify SYS-ARC-05 — Reset demo data restores the baseline (B-2207 recalled, Seville 34 °C, empty carts).",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Release B-2207 on the presenter panel and add Ghana 72% dark to the cart.",
+     "pass": "Changes are accepted.",
+     "fail": "A change is refused."
+    },
+    {
+     "procedure": "Tap Reset demo data.",
+     "pass": "\"Demo data reset\" is shown; Recall B-2207 is on and Seville shows 34 °C.",
+     "fail": "Any value differs from the baseline."
+    },
+    {
+     "procedure": "Open the cart.",
+     "pass": "\"Your cart is empty.\" is shown.",
+     "fail": "The cart still has items."
+    },
+    {
+     "procedure": "Run the automated test: npm run test:e2e -- -g \"SYS-ARC-05\"",
+     "pass": "The runner reports the test as passed on iPad landscape and portrait.",
+     "fail": "The runner reports the test as failed on either profile."
+    }
+   ],
+   "results": [
+    {
+     "run": "iPad landscape",
+     "status": "passed",
+     "time": 0.445
+    },
+    {
+     "run": "iPad portrait",
+     "status": "passed",
+     "time": 0.448
+    }
+   ],
+   "id": "TC-SYS-ARC-05-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-01",
+   "alsoVerifies": [],
+   "title": "health endpoint responds",
+   "name": "[SW-ARC-01] health endpoint responds",
+   "file": "api/test/health.test.ts",
+   "objective": "Verify SW-ARC-01: given a running service, when GET /api/health is called, then 200 with ok true.",
+   "priority": "low",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a running service.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: GET /api/health is called.",
+     "pass": "200 with ok true.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"health endpoint responds\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.029170204
+    }
+   ],
+   "id": "TC-SW-ARC-01-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-01",
+   "alsoVerifies": [],
+   "title": "origin verification revoked after add-to-cart is refused at payment",
+   "name": "[SW-ARC-01] origin verification revoked after add-to-cart is refused at payment",
+   "file": "api/test/orders.test.ts",
+   "objective": "Verify SW-ARC-01: given a cart with gh, when the origin batch OB-GH-31 loses its verification and the order is placed, then 409 ORIGIN_UNVERIFIED.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a cart with gh.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the origin batch OB-GH-31 loses its verification and the order is placed.",
+     "pass": "409 ORIGIN_UNVERIFIED.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"origin verification revoked after add-to-cart is refused at payment\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.006297075
+    }
+   ],
+   "id": "TC-SW-ARC-01-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-01",
+   "alsoVerifies": [],
+   "title": "one service serves the built web app and the API",
+   "name": "[SW-ARC-01] one service serves the built web app and the API",
+   "file": "api/test/static.test.ts",
+   "objective": "Verify SW-ARC-01: given a service started with a built web app folder, when / , /api/health and /api/nope are requested, then / returns the app with a nosniff header, health returns ok, and the unknown API path returns 404.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a service started with a built web app folder.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: / , /api/health and /api/nope are requested.",
+     "pass": "/ returns the app with a nosniff header, health returns ok, and the unknown API path returns 404.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"one service serves the built web app and the API\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.048029736
+    }
+   ],
+   "id": "TC-SW-ARC-01-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-02",
+   "alsoVerifies": [],
+   "title": "simulated weather reads the forecast from the database",
+   "name": "[SW-ARC-02] simulated weather reads the forecast from the database",
+   "file": "api/test/adapters.test.ts",
+   "objective": "Verify SW-ARC-02: given the demo baseline, when the simulated weather service is asked for Seville and Atlantis, then Seville returns 34; Atlantis returns nothing.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the simulated weather service is asked for Seville and Atlantis.",
+     "pass": "Seville returns 34; Atlantis returns nothing.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"simulated weather reads the forecast from the database\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004991114
+    }
+   ],
+   "id": "TC-SW-ARC-02-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-02",
+   "alsoVerifies": [],
+   "title": "simulated origin registry reads verification per origin batch",
+   "name": "[SW-ARC-02] simulated origin registry reads verification per origin batch",
+   "file": "api/test/adapters.test.ts",
+   "objective": "Verify SW-ARC-02: given the demo baseline, when the simulated origin registry is asked for B-2260 and B-2250, then B-2260 has one unverified Madagascar record; B-2250 has verified Ghana 60 and Ecuador 40.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the simulated origin registry is asked for B-2260 and B-2250.",
+     "pass": "B-2260 has one unverified Madagascar record; B-2250 has verified Ghana 60 and Ecuador 40.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"simulated origin registry reads verification per origin batch\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004724459
+    }
+   ],
+   "id": "TC-SW-ARC-02-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-02",
+   "alsoVerifies": [],
+   "title": "no outbound network is possible during tests",
+   "name": "[SW-ARC-02] no outbound network is possible during tests",
+   "file": "api/test/adapters.test.ts",
+   "objective": "Verify SW-ARC-02: given the test setup that blocks network access, when a request to an outside address is attempted, then it fails with \"Outbound network call attempted\".",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the test setup that blocks network access.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a request to an outside address is attempted.",
+     "pass": "it fails with \"Outbound network call attempted\".",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"no outbound network is possible during tests\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.001235961
+    }
+   ],
+   "id": "TC-SW-ARC-02-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "presenter endpoints refuse requests without a valid token",
+   "name": "[SW-ARC-03] presenter endpoints refuse requests without a valid token",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-03: given the demo baseline, when recall, state and reset are called without a token or with a wrong one, then recall with a valid token, then all calls without a valid token return 401; the call with a valid token returns 200.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: recall, state and reset are called without a token or with a wrong one, then recall with a valid token.",
+     "pass": "all calls without a valid token return 401; the call with a valid token returns 200.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"presenter endpoints refuse requests without a valid token\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.144200681
+    }
+   ],
+   "id": "TC-SW-ARC-03-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "wrong passcode issues no token",
+   "name": "[SW-ARC-03] wrong passcode issues no token",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-03: given the demo baseline, when login is attempted with a wrong passcode, then 401 and no token.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the demo baseline.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: login is attempted with a wrong passcode.",
+     "pass": "401 and no token.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"wrong passcode issues no token\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.003703457
+    }
+   ],
+   "id": "TC-SW-ARC-03-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "token from a previous service instance is refused",
+   "name": "[SW-ARC-03] token from a previous service instance is refused",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-03: given a token issued by one service instance, when it is used on a restarted instance, then 401.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a token issued by one service instance.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: it is used on a restarted instance.",
+     "pass": "401.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"token from a previous service instance is refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.004709349
+    }
+   ],
+   "id": "TC-SW-ARC-03-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "configured passcode replaces the development default",
+   "name": "[SW-ARC-03] configured passcode replaces the development default",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-03: given a service configured with passcode secret-1, when login is tried with the development default and with secret-1, then the default gets no token; secret-1 gets a 64-character token.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a service configured with passcode secret-1.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: login is tried with the development default and with secret-1.",
+     "pass": "the default gets no token; secret-1 gets a 64-character token.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"configured passcode replaces the development default\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.005364798
+    }
+   ],
+   "id": "TC-SW-ARC-03-04"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "panel asks for the passcode and shows an error for a wrong one",
+   "name": "[SW-ARC-03] panel asks for the passcode and shows an error for a wrong one",
+   "file": "web/test/presenter.test.tsx",
+   "objective": "Verify SW-ARC-03: given the presenter screen with login refused, when a wrong passcode is entered and Unlock is tapped, then \"Wrong passcode\" is shown and the panel stays locked.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the presenter screen with login refused.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: a wrong passcode is entered and Unlock is tapped.",
+     "pass": "\"Wrong passcode\" is shown and the panel stays locked.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"panel asks for the passcode and shows an error for a wrong one\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.245370009
+    }
+   ],
+   "id": "TC-SW-ARC-03-05"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-03",
+   "alsoVerifies": [],
+   "title": "an expired token returns the panel to the passcode screen",
+   "name": "[SW-ARC-03] an expired token returns the panel to the passcode screen",
+   "file": "web/test/presenter.test.tsx",
+   "objective": "Verify SW-ARC-03: given a stored presenter token that the API now refuses with 401, when the presenter screen loads, then the passcode field is shown and the stored token is removed.",
+   "priority": "high",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a stored presenter token that the API now refuses with 401.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the presenter screen loads.",
+     "pass": "the passcode field is shown and the stored token is removed.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"an expired token returns the panel to the passcode screen\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.029784437
+    }
+   ],
+   "id": "TC-SW-ARC-03-06"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-04",
+   "alsoVerifies": [],
+   "title": "overlay is off by default: no chips are rendered",
+   "name": "[SW-ARC-04] overlay is off by default: no chips are rendered",
+   "file": "web/test/overlay.test.tsx",
+   "objective": "Verify SW-ARC-04: given the catalog inside the overlay provider with default settings, when the catalog renders, then no requirement-ID chips are present.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog inside the overlay provider with default settings.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the catalog renders.",
+     "pass": "no requirement-ID chips are present.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"overlay is off by default: no chips are rendered\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.105777541
+    }
+   ],
+   "id": "TC-SW-ARC-04-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-04",
+   "alsoVerifies": [],
+   "title": "switched on, chips appear on mapped elements",
+   "name": "[SW-ARC-04] switched on, chips appear on mapped elements",
+   "file": "web/test/overlay.test.tsx",
+   "objective": "Verify SW-ARC-04: given the catalog with the overlay switched on, when the catalog renders, then the Ecuador card shows SYS-REC-03, SW-REC-01, SYS-SHOP-01 and SW-SHOP-02; the allergen filter shows SYS-ALG-02 and SW-ALG-01.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the catalog with the overlay switched on.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the catalog renders.",
+     "pass": "the Ecuador card shows SYS-REC-03, SW-REC-01, SYS-SHOP-01 and SW-SHOP-02; the allergen filter shows SYS-ALG-02 and SW-ALG-01.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"switched on, chips appear on mapped elements\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.029857294
+    }
+   ],
+   "id": "TC-SW-ARC-04-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-04",
+   "alsoVerifies": [],
+   "title": "heat banner carries its shipping requirement IDs",
+   "name": "[SW-ARC-04] heat banner carries its shipping requirement IDs",
+   "file": "web/test/overlay.test.tsx",
+   "objective": "Verify SW-ARC-04: given the checkout with the overlay switched on, when the shipping banner renders, then its chips include SYS-HEAT-03 and SW-HEAT-04.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the checkout with the overlay switched on.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the shipping banner renders.",
+     "pass": "its chips include SYS-HEAT-03 and SW-HEAT-04.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"heat banner carries its shipping requirement IDs\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.023137246
+    }
+   ],
+   "id": "TC-SW-ARC-04-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-04",
+   "alsoVerifies": [],
+   "title": "presenter switches the requirement-ID overlay on",
+   "name": "[SW-ARC-04] presenter switches the requirement-ID overlay on",
+   "file": "web/test/presenter.test.tsx",
+   "objective": "Verify SW-ARC-04: given the unlocked presenter panel with the overlay off, when the Requirement-ID overlay switch is tapped, then the overlay state becomes on.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the unlocked presenter panel with the overlay off.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the Requirement-ID overlay switch is tapped.",
+     "pass": "the overlay state becomes on.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"presenter switches the requirement-ID overlay on\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.115606009
+    }
+   ],
+   "id": "TC-SW-ARC-04-04"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-05",
+   "alsoVerifies": [],
+   "title": "every ID in the overlay map exists in the requirement source",
+   "name": "[SW-ARC-05] every ID in the overlay map exists in the requirement source",
+   "file": "web/test/overlay.test.tsx",
+   "objective": "Verify SW-ARC-05: given the overlay ID map and the requirement source files, when every ID in the map is looked up, then no unknown ID is found, and an injected unknown ID is reported by name.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the overlay ID map and the requirement source files.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: every ID in the map is looked up.",
+     "pass": "no unknown ID is found, and an injected unknown ID is reported by name.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"every ID in the overlay map exists in the requirement source\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.034432453
+    }
+   ],
+   "id": "TC-SW-ARC-05-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-06",
+   "alsoVerifies": [],
+   "title": "setting 35 °C makes the next quote blocked; recall shows on the product",
+   "name": "[SW-ARC-06] setting 35 °C makes the next quote blocked; recall shows on the product",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-06: given an authorised presenter, when Berlin is set to 35 °C, then B-2231 is recalled and released, then the next Berlin quote is blocked; gh shows recalled, then not recalled.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an authorised presenter.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: Berlin is set to 35 °C, then B-2231 is recalled and released.",
+     "pass": "the next Berlin quote is blocked; gh shows recalled, then not recalled.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"setting 35 °C makes the next quote blocked; recall shows on the product\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.017228251
+    }
+   ],
+   "id": "TC-SW-ARC-06-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-06",
+   "alsoVerifies": [],
+   "title": "forecast outside 10–40 °C, unknown destination or batch is refused",
+   "name": "[SW-ARC-06] forecast outside 10–40 °C, unknown destination or batch is refused",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-06: given an authorised presenter, when forecasts of 9, 41 and \"30\" °C, an unknown destination, an unknown batch and a non-boolean recall are sent, then invalid forecasts and the non-boolean recall return 400; the unknown batch returns 404.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an authorised presenter.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: forecasts of 9, 41 and \"30\" °C, an unknown destination, an unknown batch and a non-boolean recall are sent.",
+     "pass": "invalid forecasts and the non-boolean recall return 400; the unknown batch returns 404.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"forecast outside 10–40 °C, unknown destination or batch is refused\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.014602781
+    }
+   ],
+   "id": "TC-SW-ARC-06-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-06",
+   "alsoVerifies": [],
+   "title": "presenter state lists batches and forecasts",
+   "name": "[SW-ARC-06] presenter state lists batches and forecasts",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-06: given an authorised presenter, when the presenter state is requested, then forecasts Berlin 18, Lisbon 29, Seville 34; B-2207 recalled; regulator rule off.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an authorised presenter.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the presenter state is requested.",
+     "pass": "forecasts Berlin 18, Lisbon 29, Seville 34; B-2207 recalled; regulator rule off.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"presenter state lists batches and forecasts\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.00613112
+    }
+   ],
+   "id": "TC-SW-ARC-06-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-06",
+   "alsoVerifies": [],
+   "title": "presenter sets a forecast and recalls a batch through the API",
+   "name": "[SW-ARC-06] presenter sets a forecast and recalls a batch through the API",
+   "file": "web/test/presenter.test.tsx",
+   "objective": "Verify SW-ARC-06: given the unlocked presenter panel with the API mocked, when the Seville slider is set to 30 and the B-2231 and B-2207 switches are tapped, then the API receives forecast Seville 30, recall B-2231 true and recall B-2207 false.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the unlocked presenter panel with the API mocked.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the Seville slider is set to 30 and the B-2231 and B-2207 switches are tapped.",
+     "pass": "the API receives forecast Seville 30, recall B-2231 true and recall B-2207 false.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"presenter sets a forecast and recalls a batch through the API\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.137339708
+    }
+   ],
+   "id": "TC-SW-ARC-06-04"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-07",
+   "alsoVerifies": [],
+   "title": "seed contains exactly the five demo products",
+   "name": "[SW-ARC-07] seed contains exactly the five demo products",
+   "file": "api/test/db.test.ts",
+   "objective": "Verify SW-ARC-07: given a freshly reset database, when the products are listed, then exactly gh, hz, ec, bl and md.",
+   "priority": "low",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a freshly reset database.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the products are listed.",
+     "pass": "exactly gh, hz, ec, bl and md.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"seed contains exactly the five demo products\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.003391602
+    }
+   ],
+   "id": "TC-SW-ARC-07-01"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-07",
+   "alsoVerifies": [],
+   "title": "reset restores seed baseline",
+   "name": "[SW-ARC-07] reset restores seed baseline",
+   "file": "api/test/db.test.ts",
+   "objective": "Verify SW-ARC-07: given a database with B-2207 released, Seville at 12 °C and a cart item, when the database is reset, then B-2207 is recalled, Seville is 34 °C and there are no carts or cart items.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a database with B-2207 released, Seville at 12 °C and a cart item.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the database is reset.",
+     "pass": "B-2207 is recalled, Seville is 34 °C and there are no carts or cart items.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"reset restores seed baseline\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.002264732
+    }
+   ],
+   "id": "TC-SW-ARC-07-02"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-07",
+   "alsoVerifies": [],
+   "title": "seed forecasts and unverified origin match the baseline",
+   "name": "[SW-ARC-07] seed forecasts and unverified origin match the baseline",
+   "file": "api/test/db.test.ts",
+   "objective": "Verify SW-ARC-07: given a freshly reset database, when forecasts and md's origin are read, then Berlin 18, Lisbon 29, Seville 34; md's origin batch is unverified.",
+   "priority": "low",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: a freshly reset database.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: forecasts and md's origin are read.",
+     "pass": "Berlin 18, Lisbon 29, Seville 34; md's origin batch is unverified.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"seed forecasts and unverified origin match the baseline\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.001293525
+    }
+   ],
+   "id": "TC-SW-ARC-07-03"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-07",
+   "alsoVerifies": [],
+   "title": "reset endpoint restores the seed baseline; token stays valid",
+   "name": "[SW-ARC-07] reset endpoint restores the seed baseline; token stays valid",
+   "file": "api/test/presenter.test.ts",
+   "objective": "Verify SW-ARC-07: given an authorised presenter after a recall, a forecast change and a cart item, when POST /api/presenter/reset is called, then products equal the seed snapshot, Seville quotes 34 °C, the cart is empty and the token still works.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: an authorised presenter after a recall, a forecast change and a cart item.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: POST /api/presenter/reset is called.",
+     "pass": "products equal the seed snapshot, Seville quotes 34 °C, the cart is empty and the token still works.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w api -- -t \"reset endpoint restores the seed baseline; token stays valid\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.020880401
+    }
+   ],
+   "id": "TC-SW-ARC-07-04"
+  },
+  {
+   "plan": "TP-SWARCH-SW",
+   "mainReq": "SW-ARC-07",
+   "alsoVerifies": [],
+   "title": "reset and regulator controls call the API",
+   "name": "[SW-ARC-07] reset and regulator controls call the API",
+   "file": "web/test/presenter.test.tsx",
+   "objective": "Verify SW-ARC-07: given the unlocked presenter panel with the API mocked, when the regulator switch and Reset demo data are tapped, then the API receives regulator on and a reset with the presenter token.",
+   "priority": "medium",
+   "scope": "Requirement level",
+   "live": false,
+   "steps": [
+    {
+     "procedure": "Set up: the unlocked presenter panel with the API mocked.",
+     "pass": "The setup is in place as described.",
+     "fail": "The setup cannot be established; mark the test blocked, not failed."
+    },
+    {
+     "procedure": "Act: the regulator switch and Reset demo data are tapped.",
+     "pass": "the API receives regulator on and a reset with the presenter token.",
+     "fail": "The observed result differs from the pass criteria."
+    },
+    {
+     "procedure": "Run the automated test: npm test -w web -- -t \"reset and regulator controls call the API\"",
+     "pass": "The runner reports the test as passed.",
+     "fail": "The runner reports the test as failed."
+    }
+   ],
+   "results": [
+    {
+     "run": "unit",
+     "status": "passed",
+     "time": 0.108544622
+    }
+   ],
+   "id": "TC-SW-ARC-07-05"
+  }
+ ],
+ "reqs": [
+  {
+   "id": "SYS-SHOP-01",
+   "summary": "SYS-SHOP-01 Show a catalog of chocolate bars",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SYS-SHOP-02",
+   "summary": "SYS-SHOP-02 Let shoppers manage a cart",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SYS-SHOP-03",
+   "summary": "SYS-SHOP-03 Check out with simulated payment",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SYS-SHOP-04",
+   "summary": "SYS-SHOP-04 Be usable on a tablet by touch",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SYS-ALG-01",
+   "summary": "SYS-ALG-01 Always show declared allergens",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SYS-ALG-02",
+   "summary": "SYS-ALG-02 Filter out bars by allergen",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SYS-ALG-03",
+   "summary": "SYS-ALG-03 Require allergen acknowledgement at checkout",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SYS-HEAT-01",
+   "summary": "SYS-HEAT-01 Add insulated packaging above 25 °C",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SYS-HEAT-02",
+   "summary": "SYS-HEAT-02 Block shipping above 32 °C",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SYS-HEAT-03",
+   "summary": "SYS-HEAT-03 Show shipping condition before payment",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SYS-REC-01",
+   "summary": "SYS-REC-01 Stop sale of a recalled batch within 5 seconds",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SYS-REC-02",
+   "summary": "SYS-REC-02 Remove recalled items from carts",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SYS-REC-03",
+   "summary": "SYS-REC-03 Show recall status on the product",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SYS-ORI-01",
+   "summary": "SYS-ORI-01 List only verified deforestation-free bars",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SYS-ORI-02",
+   "summary": "SYS-ORI-02 Show the origin journey from farm to box",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SYS-ORI-03",
+   "summary": "SYS-ORI-03 Show the verification date",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SYS-ARC-01",
+   "summary": "SYS-ARC-01 Enforce all rules on the server",
+   "feature": "sysarch",
+   "live": false
+  },
+  {
+   "id": "SYS-ARC-02",
+   "summary": "SYS-ARC-02 Simulate external services",
+   "feature": "sysarch",
+   "live": false
+  },
+  {
+   "id": "SYS-ARC-03",
+   "summary": "SYS-ARC-03 Protect the presenter panel with a passcode",
+   "feature": "sysarch",
+   "live": false
+  },
+  {
+   "id": "SYS-ARC-04",
+   "summary": "SYS-ARC-04 Show requirement IDs on screen when switched on",
+   "feature": "sysarch",
+   "live": false
+  },
+  {
+   "id": "SYS-ARC-05",
+   "summary": "SYS-ARC-05 Reset demo data to a known baseline",
+   "feature": "sysarch",
+   "live": false
+  },
+  {
+   "id": "SW-SHOP-01",
+   "summary": "SW-SHOP-01 Catalog API lists sellable products",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SW-SHOP-02",
+   "summary": "SW-SHOP-02 Catalog screen shows product cards",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SW-SHOP-03",
+   "summary": "SW-SHOP-03 Cart API keeps the cart per tablet session",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SW-SHOP-04",
+   "summary": "SW-SHOP-04 Order API accepts orders with simulated payment",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SW-SHOP-05",
+   "summary": "SW-SHOP-05 Responsive tablet layout with 44 px touch targets",
+   "feature": "shop",
+   "live": false
+  },
+  {
+   "id": "SW-ALG-01",
+   "summary": "SW-ALG-01 Allergen filter in catalog API and screen",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SW-ALG-02",
+   "summary": "SW-ALG-02 Non-collapsible allergen panel on product page",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SW-ALG-03",
+   "summary": "SW-ALG-03 Order API requires allergen acknowledgement",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SW-ALG-04",
+   "summary": "SW-ALG-04 Allergen badges on cards and checkout lines",
+   "feature": "alg",
+   "live": false
+  },
+  {
+   "id": "SW-HEAT-01",
+   "summary": "SW-HEAT-01 HeatRule classifies the forecast",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SW-HEAT-02",
+   "summary": "SW-HEAT-02 Shipping quote and orders blocked above 32 °C",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SW-HEAT-03",
+   "summary": "SW-HEAT-03 Insulated surcharge of €3.50",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SW-HEAT-04",
+   "summary": "SW-HEAT-04 Shipping banner on checkout",
+   "feature": "heat",
+   "live": false
+  },
+  {
+   "id": "SW-REC-01",
+   "summary": "SW-REC-01 Product data exposes recall status",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SW-REC-02",
+   "summary": "SW-REC-02 Order API refuses recalled batches",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SW-REC-03",
+   "summary": "SW-REC-03 Cart drops recalled items with a notice",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SW-REC-04",
+   "summary": "SW-REC-04 Recall effective on the next request",
+   "feature": "rec",
+   "live": false
+  },
+  {
+   "id": "SW-ORI-01",
+   "summary": "SW-ORI-01 OriginRule checks every origin batch",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SW-ORI-02",
+   "summary": "SW-ORI-02 Catalog and orders exclude unverified products",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SW-ORI-03",
+   "summary": "SW-ORI-03 Origin journey component",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SW-ORI-04",
+   "summary": "SW-ORI-04 Verification date on product page",
+   "feature": "ori",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-01",
+   "summary": "SW-ARC-01 All rules run in the API",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-02",
+   "summary": "SW-ARC-02 Adapter interfaces with simulated implementations",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-03",
+   "summary": "SW-ARC-03 Presenter endpoints require the passcode",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-04",
+   "summary": "SW-ARC-04 Requirement-ID overlay from one ID map",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-05",
+   "summary": "SW-ARC-05 Overlay IDs exist in the requirement set",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-06",
+   "summary": "SW-ARC-06 Presenter controls for forecast and recalls",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SW-ARC-07",
+   "summary": "SW-ARC-07 Reset endpoint restores the seed data",
+   "feature": "swarch",
+   "live": false
+  },
+  {
+   "id": "SYS-ORI-04",
+   "summary": "SYS-ORI-04 Show cocoa origin share for blended bars",
+   "feature": "ori",
+   "live": true
+  },
+  {
+   "id": "SW-ORI-05",
+   "summary": "SW-ORI-05 Origin share bar on the product page",
+   "feature": "ori",
+   "live": true
+  }
+ ],
+ "features": [
+  {
+   "key": "vision",
+   "title": "Product vision and stakeholder needs",
+   "tags": [
+    "vision",
+    "stakeholders"
+   ],
+   "description": "CocoaTrace is a tablet-first chocolate shop where every bar is traceable from farm to box. This feature holds the product vision and the stakeholder needs (STK) that every system requirement traces back to.\n\n```mermaid\nflowchart LR\n    SH[Shopper] --> APP[CocoaTrace tablet shop]\n    QM[Quality manager] --> APP\n    OW[Shop owner] --> APP\n    RG[Regulator] --> APP\n    PR[Presenter] --> APP\n    APP --> R1[Allergen safety]\n    APP --> R2[Heat-safe shipping]\n    APP --> R3[Batch recall]\n    APP --> R4[Origin compliance]\n```\n\n**Stakeholders.**\n- **Shopper** — wants to find, understand and buy chocolate easily, and to be safe if they have allergies.\n- **Quality manager** — must be able to stop an unsafe product from reaching customers immediately.\n- **Shop owner** — must not deliver melted chocolate and wants delivery conditions to be clear up front.\n- **Regulator** — needs proof that the cocoa was not grown on deforested land.\n- **Presenter** — needs to show which requirement each part of the app fulfils and to control demo conditions.\n\n**The four rules and their industry stories.**\n| Rule | What the app does | Industry story |\n|---|---|---|\n| Allergen safety | Always shows allergens; filter; acknowledgement at checkout | Safety warnings — medical devices, automotive |\n| Heat-safe shipping | Insulated packaging above 25 °C, shipping blocked above 32 °C | Cold chain — logistics, pharma distribution |\n| Batch recall | A recalled batch becomes unsellable within 5 seconds | Product recall — pharma, manufacturing |\n| Origin compliance | Only deforestation-free verified bars are listed; origin journey shown | Supply-chain compliance — ESG, EU deforestation regulation |\n\n**Out of scope.** Real payments, real customer accounts, real suppliers, live third-party data, multiple languages.\n"
+  },
+  {
+   "key": "shop",
+   "title": "Shop core",
+   "tags": [
+    "catalog",
+    "cart",
+    "checkout",
+    "tablet"
+   ],
+   "description": "The shopper browses a catalog of chocolate bars on a tablet, opens a product, adds bars to the cart and checks out. Payment is simulated; no card data is entered or stored. Before an order is accepted, the API runs all four rules (allergen, heat, recall, origin) on the server, so the tablet only displays the outcome. The interface is designed for touch, in landscape and portrait.\n\n```mermaid\nflowchart LR\n    A[Catalog] --> B[Product detail]\n    B --> C[Cart]\n    C --> D[Checkout]\n    D --> E{All rules pass?}\n    E -- Yes --> F[Simulated payment]\n    F --> G[Order confirmed]\n    E -- No --> H[Show reason and how to fix]\n    H --> C\n```\n\n**Behavioural intent.** Every screen shows rule outcomes (allergen badges, recall status, origin verification, shipping condition) before the shopper commits. Nothing that a rule forbids can be bought, even if the tablet screen is out of date.\n"
+  },
+  {
+   "key": "alg",
+   "title": "Allergen safety",
+   "tags": [
+    "safety",
+    "allergen",
+    "medical",
+    "automotive"
+   ],
+   "description": "Declared allergens (for example milk, nuts, soy) are shown on the product card, the product page and every checkout line, and can never be hidden or collapsed. Shoppers can filter out bars that contain, or may contain, chosen allergens. If an order contains a declared allergen, checkout requires an explicit acknowledgement before payment.\n\n```mermaid\nflowchart TD\n    P[Product data with declared allergens] --> C1[Card: allergen badges]\n    P --> C2[Product page: allergen panel, cannot collapse]\n    P --> C3[Checkout lines: allergen badges]\n    F[Shopper allergen filter] --> L{Contains or may contain chosen allergen?}\n    L -- Yes --> X[Hidden from list]\n    L -- No --> S[Shown in list]\n    C3 --> A{Order contains declared allergen?}\n    A -- Yes --> K[Acknowledgement required before payment]\n    A -- No --> PAY[Payment allowed]\n    K --> PAY\n```\n\n**Industry story.** The same pattern as a safety warning that must always be visible and acknowledged — medical devices, automotive driver warnings.\n"
+  },
+  {
+   "key": "heat",
+   "title": "Heat-safe shipping",
+   "tags": [
+    "logistics",
+    "cold-chain",
+    "temperature"
+   ],
+   "description": "Chocolate melts. Before payment, the API asks the weather service for the forecast at the delivery destination on the delivery date and decides the shipping condition. The condition and any surcharge are shown to the shopper before they pay. In the demo, the presenter sets the forecast from the presenter panel.\n\n```mermaid\nflowchart TD\n    A[Delivery address and date] --> B[Weather service forecast]\n    B --> C{Forecast temperature}\n    C -- \"above 32 °C\" --> D[Shipping blocked: offer another date or store pickup]\n    C -- \"above 25 °C up to 32 °C\" --> E[\"Insulated packaging, surcharge €3.50\"]\n    C -- \"25 °C or below\" --> F[Standard shipping]\n    D --> G[Condition shown before payment]\n    E --> G\n    F --> G\n```\n\n**Industry story.** Cold-chain control — logistics and pharma distribution, where goods outside their temperature range must not be shipped.\n"
+  },
+  {
+   "key": "rec",
+   "title": "Batch recall",
+   "tags": [
+    "recall",
+    "quality",
+    "pharma",
+    "manufacturing"
+   ],
+   "description": "Every bar belongs to a production batch. When the quality manager recalls a batch, its bars become unsellable within 5 seconds: the catalog and product page show them as recalled, they are removed from carts with a notice, and the order API rejects any order that still contains them.\n\n```mermaid\nsequenceDiagram\n    participant QM as Quality manager\n    participant API as CocoaTrace API\n    participant DB as Database\n    participant T as Shopper tablet\n    QM->>API: Recall batch B-2207\n    API->>DB: Set batch status = recalled\n    T->>API: Load catalog / cart\n    API-->>T: Bar shown as recalled, removed from cart with notice\n    T->>API: Place order containing B-2207\n    API-->>T: Rejected: batch recalled\n```\n\n**Industry story.** Product recall — pharma and manufacturing, where an affected lot must be stopped everywhere at once.\n"
+  },
+  {
+   "key": "ori",
+   "title": "Origin compliance",
+   "tags": [
+    "origin",
+    "esg",
+    "supply-chain",
+    "eudr"
+   ],
+   "description": "Every bar has an origin journey from farm to box. Each origin batch is checked with the origin registry for deforestation-free verification. Only bars whose batches are all verified are listed for sale. The product page shows the journey and the verification date.\n\n```mermaid\nflowchart LR\n    F[Cocoa farm / co-op] --> FE[Fermentation and drying]\n    FE --> FA[Chocolate factory]\n    FA --> B[Production batch]\n    B --> BOX[Shopper's box]\n    B --> V{All origin batches verified deforestation-free?}\n    V -- Yes --> L[Listed for sale, journey and verification date shown]\n    V -- No --> N[Not listed]\n```\n\n**Industry story.** Supply-chain compliance — ESG reporting and the EU deforestation regulation, where a company must prove where its raw materials come from.\n"
+  },
+  {
+   "key": "sysarch",
+   "title": "System architecture",
+   "tags": [
+    "architecture",
+    "system"
+   ],
+   "description": "CocoaTrace runs as one deployed service reached from a tablet browser over HTTPS. All rules are enforced on the server; the tablet only displays outcomes. External services (weather forecast, origin registry) are simulated inside the service so the demo never depends on the internet.\n\n```mermaid\nflowchart TD\n    SA_TABLET[\"SA-TABLET: Tablet browser\"] -->|HTTPS| SA_UI\n    subgraph SVC[\"One deployed service\"]\n        SA_UI[\"SA-UI: Tablet web app\"] --> SA_API[\"SA-API: CocoaTrace API\"]\n        SA_API --> SA_RULES[\"SA-RULES: Rules engine\"]\n        SA_API --> SA_DB[(\"SA-DB: Database\")]\n        SA_RULES --> SA_WEATHER[\"SA-WEATHER: Weather service (simulated)\"]\n        SA_RULES --> SA_ORIGIN[\"SA-ORIGIN: Origin registry (simulated)\"]\n    end\n```\n\n**Elements.**\n- **SA-TABLET** — any modern tablet browser; landscape and portrait.\n- **SA-UI** — screens: catalog, product, cart and checkout, presenter panel; requirement-ID overlay.\n- **SA-API** — the only entry point for data and orders; runs every rule before answering.\n- **SA-RULES** — allergen, heat, recall and origin rules.\n- **SA-DB** — products, batches, origins, carts, orders; resettable demo data.\n- **SA-WEATHER** — forecast per destination and date; set by the presenter in the demo.\n- **SA-ORIGIN** — deforestation-free verification per origin batch.\n\n**Presenter features.** A presenter panel behind a demo passcode sets the forecast, recalls batches, switches on the regulator rule, resets the demo data, and turns on the requirement-ID overlay that shows on every screen which requirement each element fulfils.\n"
+  },
+  {
+   "key": "swarch",
+   "title": "Software architecture",
+   "tags": [
+    "architecture",
+    "software"
+   ],
+   "description": "The software is a React + TypeScript web app (built with Vite), an Express + TypeScript API and a SQLite database. Rules are separate modules called by the API services. External services sit behind adapter interfaces with simulated implementations.\n\n```mermaid\nflowchart LR\n    subgraph UI[\"Tablet web app (React + TypeScript)\"]\n        UC[\"SWA-UI-CATALOG\"]\n        UP[\"SWA-UI-PRODUCT\"]\n        UK[\"SWA-UI-CHECKOUT\"]\n        UPR[\"SWA-UI-PRESENTER\"]\n        OV[\"SWA-ID-OVERLAY\"]\n    end\n    subgraph API[\"API (Express + TypeScript)\"]\n        CAT[\"SWA-CATALOG-API\"]\n        ORD[\"SWA-ORDER-SVC\"]\n        PRS[\"SWA-PRESENTER-API\"]\n    end\n    subgraph RULES[\"SWA-RULES\"]\n        RA[AllergenRule]\n        RH[HeatRule]\n        RR[RecallRule]\n        RO[OriginRule]\n    end\n    subgraph ADP[\"Adapters (simulated)\"]\n        WA[\"SWA-WEATHER-ADAPTER\"]\n        OA[\"SWA-ORIGIN-ADAPTER\"]\n    end\n    DB[(\"SWA-DB: SQLite\")]\n    UC --> CAT\n    UP --> CAT\n    UK --> ORD\n    UPR --> PRS\n    CAT --> RR\n    CAT --> RO\n    ORD --> RA\n    ORD --> RH\n    ORD --> RR\n    RH --> WA\n    RO --> OA\n    CAT --> DB\n    ORD --> DB\n    PRS --> DB\n```\n\n**Components.**\n- **SWA-UI-CATALOG** — product grid, badges, allergen filter.\n- **SWA-UI-PRODUCT** — allergen panel, origin journey, recall status.\n- **SWA-UI-CHECKOUT** — cart lines, shipping condition banner, allergen acknowledgement, simulated payment.\n- **SWA-UI-PRESENTER** — passcode, forecast, recalls, regulator rule, reset, overlay switch.\n- **SWA-ID-OVERLAY** — one module mapping UI elements to requirement IDs; draws ID chips when switched on.\n- **SWA-CATALOG-API** — lists sellable products with allergen, recall and origin data.\n- **SWA-ORDER-SVC** — cart and order handling; runs all rules before accepting an order.\n- **SWA-PRESENTER-API** — passcode-protected endpoints for demo controls.\n- **SWA-RULES** — AllergenRule, HeatRule, RecallRule, OriginRule; pure functions, unit-tested.\n- **SWA-WEATHER-ADAPTER / SWA-ORIGIN-ADAPTER** — interfaces with simulated implementations.\n- **SWA-DB** — SQLite schema and seed data, resettable.\n\n**Traceability in code.** The function that enforces a software requirement carries a comment `// Implements: SW-…`; every test name starts with the requirement ID it verifies.\n"
+  }
+ ],
+ "runUrl": "https://github.com/rarabi99/cacao-demo/actions/runs/48721765152",
+ "executedAt": "2026-12-11T05:36:03.516Z"
+}
